@@ -1,0 +1,2 @@
+# Generated distribution bundles include upstream GLSL and license formatting.
+*.min.js -diff linguist-generated=true

@@ -4,116 +4,108 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Kirin 的技术手账归档，记录 Python、GUI、算法、机械工程与全栈学习。">
+    <meta name="theme-color" content="#faf9f1">
     <link rel="canonical" href="https://qilinbro.github.io/blog.html">
-    <meta property="og:title" content="Field Notes | Kirin">
-    <meta property="og:description" content="代码、机械、工具与学习过程的个人技术手账。">
+    <meta property="og:title" content="技术手账 | Kirin">
+    <meta property="og:description" content="Kirin 的技术手账归档，记录 Python、GUI、算法、机械工程与全栈学习。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://qilinbro.github.io/blog.html">
-    <title>Field Notes | Kirin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>技术手账 | Kirin</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="journal journal-index">
     <a class="skip-link" href="#main">跳到正文</a>
     <nav class="site-nav" aria-label="主导航">
-        <a class="brand-mark" href="index.html">kirin<span>field notes</span></a>
+        <a class="brand-mark" href="index.html" aria-label="Kirin 首页">
+            <img src="images/signature.svg" width="102" height="44" alt="Kirin">
+        </a>
         <div class="nav-links">
-            <a href="blog.html" aria-current="page">Notes</a>
-            <a href="projects.html">Projects</a>
-            <a href="dashboard.html">Stats</a>
-            <a href="gallery/index.html">Gallery</a>
-            <a href="neighborhood/index.html">Neighbors</a>
-            <a href="index.html#contact">Contact</a>
+            <a href="blog.html" aria-current="page">手账</a>
+            <a href="projects.html">项目</a>
+            <a href="dashboard.html">统计</a>
+            <a href="life/index.html">影集</a>
         </div>
     </nav>
-
     <main id="main">
         <header class="page-hero" data-reveal>
-            <p class="eyebrow">Archive / 技术手账</p>
-            <h1>Field Notes</h1>
-            <p>这里存放 Kirin 关于代码、机械、工具、算法和学习过程的记录。它们来自已有项目，也来自正在形成的工程直觉。</p>
+            <p class="eyebrow" lang="en">Field Notes</p>
+            <h1>技术手账</h1>
+            <p>画机械图，也写代码。这是我的实验笔记。</p>
         </header>
-
-        <section class="archive-layout section-block" data-reveal aria-label="文章筛选">
+        <section aria-label="文章筛选">
             <div class="filter-bar">
-                <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">全部</button>
                 <button class="filter-chip" type="button" data-filter="Python" aria-pressed="false">Python</button>
                 <button class="filter-chip" type="button" data-filter="GUI" aria-pressed="false">GUI</button>
                 <button class="filter-chip" type="button" data-filter="C++" aria-pressed="false">C++</button>
-                <button class="filter-chip" type="button" data-filter="Mechanical" aria-pressed="false">Mechanical</button>
-                <button class="filter-chip" type="button" data-filter="Algorithm" aria-pressed="false">Algorithm</button>
+                <button class="filter-chip" type="button" data-filter="Mechanical" aria-pressed="false">机械</button>
+                <button class="filter-chip" type="button" data-filter="Algorithm" aria-pressed="false">算法</button>
                 <button class="filter-chip" type="button" data-filter="AI" aria-pressed="false">AI</button>
-                <button class="filter-chip" type="button" data-filter="Urban" aria-pressed="false">Urban</button>
+                <button class="filter-chip" type="button" data-filter="Urban" aria-pressed="false">城市</button>
             </div>
         </section>
-
-        <section class="post-grid section-block" data-reveal aria-label="文章列表">
-            <article class="post-card" data-tags="Python GUI PyQt6">
-                <span class="card-index">01</span>
-                <p class="post-meta">Project Note · 2026.06.08 · 6 min</p>
-                <h3><a href="posts/pyqt-zhihu.html">Building a PyQt6 Zhihu Client</a></h3>
-                <p>一次把内容浏览、下载、桌面界面和工具体验放在一起的 Python GUI 练习。</p>
+        <section class="entries" aria-label="文章列表">
+            <article class="post-card" data-tags="Python GUI PyQt6" data-reveal>
+                <div class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 6 分钟</div>
+                <div>
+                    <h2><a href="posts/pyqt-zhihu.html">用 PyQt6 写一个知乎客户端</a></h2>
+                    <p>把浏览和下载放进同一个窗口，给每次点击一个清楚的反馈。</p>
+                </div>
                 <div class="tag-row"><span>Python</span><span>GUI</span><span>PyQt6</span></div>
             </article>
-            <article class="post-card" data-tags="C++ OpenCV Hardware">
-                <span class="card-index">02</span>
-                <p class="post-meta">Lab Log · 2026.06.08 · 5 min</p>
-                <h3><a href="posts/tof-acquisition.html">Capturing TOF Camera Data</a></h3>
-                <p>记录 TOF 相机采集软件如何连接硬件通信、实时处理和可观察调试。</p>
+            <article class="post-card" data-tags="C++ OpenCV Hardware" data-reveal>
+                <div class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 5 分钟</div>
+                <div>
+                    <h2><a href="posts/tof-acquisition.html">用 OpenCV 观察 TOF 相机的数据</a></h2>
+                    <p>从 USB 到屏幕，沿着一帧图像的传输路径排查延迟。</p>
+                </div>
                 <div class="tag-row"><span>C++</span><span>OpenCV</span><span>Hardware</span></div>
             </article>
-            <article class="post-card" data-tags="Python Documents Workflow">
-                <span class="card-index">03</span>
-                <p class="post-meta">Workflow · 2026.06.08 · 4 min</p>
-                <h3><a href="posts/mcf-manager.html">Managing Electronic Legal Documents</a></h3>
-                <p>从格式转换、文件管理到加密存储，拆解一个文书管理工具的设计。</p>
+            <article class="post-card" data-tags="Python Documents Workflow" data-reveal>
+                <div class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 4 分钟</div>
+                <div>
+                    <h2><a href="posts/mcf-manager.html">电子法律文书的管理流程</a></h2>
+                    <p>文档转成另一种格式之后，怎么找到它的来源和去向？</p>
+                </div>
                 <div class="tag-row"><span>Python</span><span>Workflow</span><span>Documents</span></div>
             </article>
-            <article class="post-card" data-tags="Algorithm Python Visualization">
-                <span class="card-index">04</span>
-                <p class="post-meta">Algorithm · 2026.06.08 · 4 min</p>
-                <h3><a href="posts/astar-pathfinding.html">Visualizing A* Pathfinding</a></h3>
-                <p>把 A* 的启发式、开放集、障碍物和路径回溯变成更容易理解的可视化记录。</p>
+            <article class="post-card" data-tags="Algorithm Python Visualization" data-reveal>
+                <div class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 4 分钟</div>
+                <div>
+                    <h2><a href="posts/astar-pathfinding.html">把 A* 寻路过程画出来</a></h2>
+                    <p>观察每一步的候选节点，看启发函数如何影响最终路线。</p>
+                </div>
                 <div class="tag-row"><span>Algorithm</span><span>Python</span><span>Visualization</span></div>
             </article>
-            <article class="post-card" data-tags="Python Image Processing Automation">
-                <span class="card-index">05</span>
-                <p class="post-meta">Tool Note · 2026.06.08 · 3 min</p>
-                <h3><a href="posts/image-grid-generator.html">Generating Image Grids with Python</a></h3>
-                <p>一个关于批量图片排版、自动化和“小工具如何节省重复劳动”的笔记。</p>
+            <article class="post-card" data-tags="Python Image Processing Automation" data-reveal>
+                <div class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 3 分钟</div>
+                <div>
+                    <h2><a href="posts/image-grid-generator.html">用 Python 批量拼图</a></h2>
+                    <p>用一组默认值解决图片网格的尺寸、行列和间距。</p>
+                </div>
                 <div class="tag-row"><span>Python</span><span>Image</span><span>Automation</span></div>
             </article>
-            <article class="post-card" data-tags="Mechanical Learning Full-stack">
-                <span class="card-index">06</span>
-                <p class="post-meta">Essay · 2026.06.08 · 4 min</p>
-                <h3><a href="posts/mechanical-to-fullstack.html">From Mechanical Engineering to Full-stack</a></h3>
-                <p>机械工程的结构思维，如何影响我学习前端、后端和工具系统的方式。</p>
+            <article class="post-card" data-tags="Mechanical Learning Full-stack" data-reveal>
+                <div class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 4 分钟</div>
+                <div>
+                    <h2><a href="posts/mechanical-to-fullstack.html">从机械工程到全栈开发</a></h2>
+                    <p>设计零件时养成的习惯，也改变了我拆分软件模块的方法。</p>
+                </div>
                 <div class="tag-row"><span>Mechanical</span><span>Learning</span><span>Full-stack</span></div>
             </article>
-            <article class="post-card" data-tags="AI Urban Product Knowledge Graph">
-                <span class="card-index">07</span>
-                <p class="post-meta">Project Concept · 2026.06.08 · 5 min</p>
-                <h3><a href="posts/citysense.html">Project CitySense：用 AI 唤醒城市脉搏</a></h3>
-                <p>一个关于城市探索、动态知识图谱和个性化推荐的项目构想：告别算法牢笼，找回真实生活的惊喜。</p>
+            <article class="post-card" data-tags="AI Urban Product Knowledge Graph" data-reveal>
+                <div class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 5 分钟</div>
+                <div>
+                    <h2><a href="posts/citysense.html">CitySense，城市里的意外发现</a></h2>
+                    <p>街角的演出、书店的临时展览，能不能在出发前就知道？</p>
+                </div>
                 <div class="tag-row"><span>AI</span><span>Urban</span><span>Knowledge Graph</span></div>
             </article>
         </section>
     </main>
-
     <footer class="site-footer">
-        <div>
-            <p class="eyebrow">End of archive</p>
-            <h2>Keep building.</h2>
-        </div>
-        <div class="contact-grid">
-            <a href="index.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="dashboard.html">Stats</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-        <p class="copyright">© 2026 Kirin.</p>
+        <p>© 2026 Kirin</p>
+        <nav aria-label="更多页面"><a href="index.html">首页</a><a href="gallery/index.html">创意画廊</a><a href="neighborhood/index.html">友邻</a><a href="index.html#contact">联系我</a></nav>
     </footer>
     <script src="script.js"></script>
 </body>

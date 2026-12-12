@@ -4,45 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Kirin 的项目实验归档：Python、PyQt6、C++、OpenCV、算法与 Web 创意作品。">
+    <meta name="theme-color" content="#faf9f1">
     <link rel="canonical" href="https://qilinbro.github.io/projects.html">
-    <meta property="og:title" content="Lab Archive | Kirin">
-    <meta property="og:description" content="从代码、硬件、算法到可视化实验的工程手账。">
+    <meta property="og:title" content="项目手册 | Kirin">
+    <meta property="og:description" content="Kirin 的项目实验归档：Python、PyQt6、C++、OpenCV、算法与 Web 创意作品。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://qilinbro.github.io/projects.html">
-    <title>Lab Archive | Kirin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>项目手册 | Kirin</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="projects-page">
+<body class="journal journal-projects">
+    <a class="skip-link" href="#main">跳到正文</a>
     <nav class="site-nav" aria-label="主导航">
-        <a class="brand-mark" href="index.html">kirin<span>lab archive</span></a>
-        <div class="nav-links"><a href="blog.html">Notes</a><a href="projects.html" aria-current="page">Projects</a><a href="dashboard.html">Stats</a><a href="gallery/index.html">Gallery</a><a href="index.html#contact">Contact</a></div>
+        <a class="brand-mark" href="index.html" aria-label="Kirin 首页">
+            <img src="images/signature.svg" width="102" height="44" alt="Kirin">
+        </a>
+        <div class="nav-links">
+            <a href="blog.html">手账</a>
+            <a href="projects.html" aria-current="page">项目</a>
+            <a href="dashboard.html">统计</a>
+            <a href="life/index.html">影集</a>
+        </div>
     </nav>
     <main id="main">
         <header class="page-hero" data-reveal>
-            <p class="eyebrow">Workbench / 项目归档</p>
-            <h1>Lab Archive</h1>
-            <p>这里记录 Kirin 的工具、算法、硬件采集和 Web 创意实验。每个项目都是一张工程桌面上的便签。</p>
+            <p class="eyebrow" lang="en">Lab Archive</p>
+            <h1>项目手册</h1>
+            <p>我用代码做小工具，也用它和相机打交道。</p>
         </header>
-        <section class="lab-grid section-block" data-reveal>
-            <article class="lab-card"><p class="lab-status">Organizing</p><h3>image-grid-generator</h3><p>Python 图片处理与网格排版自动化工具，用来减少重复的视觉整理工作。</p><a href="posts/image-grid-generator.html">Read note →</a></article>
-            <article class="lab-card"><p class="lab-status">Experiment</p><h3>A* 寻路算法</h3><p>算法实现、路径规划、GUI 和数据结构的可视化练习。</p><a href="posts/astar-pathfinding.html">Read note →</a></article>
-            <article class="lab-card"><p class="lab-status">Organizing</p><h3>JMcomici</h3><p>Web 开发、爬虫、数据处理与内容管理相关的实验项目。</p><a href="blog.html">Soon →</a></article>
-            <article class="lab-card"><p class="lab-status">Published</p><h3>PyQt-Zhihu</h3><p>基于 PyQt6 的知乎客户端，支持内容浏览和下载。</p><a href="https://github.com/qilinbro/PyQt-Zhihu" target="_blank" rel="noopener noreferrer">GitHub ↗</a></article>
-            <article class="lab-card"><p class="lab-status">Published</p><h3>TOF-Acquisition</h3><p>C++、OpenCV 与 USB 通信组成的 TOF 相机数据采集和处理软件。</p><a href="https://github.com/qilinbro/TOF-Acquisition" target="_blank" rel="noopener noreferrer">GitHub ↗</a></article>
-            <article class="lab-card"><p class="lab-status">Published</p><h3>MCF-Manager</h3><p>民事法律文书电子化管理系统，提供文件转换、管理和加密存储。</p><a href="https://github.com/qilinbro/MCF-Manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></article>
+        <section class="lab-grid" aria-label="项目列表">
+            <article class="lab-card" data-reveal><p class="lab-status">可视化</p><h3>Social Graph Universe</h3><p>用星图呈现人与人之间的关系，探索图数据和 AI 助手的结合。</p><a href="https://github.com/qilinbro/A2A-Social-graphy-universe" target="_blank" rel="noopener">项目源码 ↗</a></article>
+            <article class="lab-card" data-reveal><p class="lab-status">交互原型</p><h3>游戏搭子</h3><p>在游戏大厅里找人组队，开个房间一起聊天。</p><a href="https://github.com/qilinbro/game-friends" target="_blank" rel="noopener">项目源码 ↗</a></article>
+            <article class="lab-card" data-reveal><p class="lab-status">图片工具</p><h3>Image Grid Generator</h3><p>Python 图片处理与网格排版自动化工具，用来减少重复的视觉整理工作。</p><a href="https://github.com/qilinbro/image-grid-generator" target="_blank" rel="noopener">项目源码 ↗</a></article>
+            <article class="lab-card" data-reveal><p class="lab-status">实验</p><h3>A* 寻路算法</h3><p>在网格中放下障碍物，看 A* 怎样一步步找出路径。</p><a href="posts/astar-pathfinding.html">读笔记 →</a></article>
+            <article class="lab-card" data-reveal><p class="lab-status">整理中</p><h3>JMcomici</h3><p>Web 开发、爬虫、数据处理与内容管理相关的实验项目。</p><a href="blog.html">浏览手账 →</a></article>
+            <article class="lab-card" data-reveal><p class="lab-status">工程记录</p><h3>PyQt-Zhihu</h3><p>用 PyQt6 浏览和下载知乎内容。</p><a href="posts/pyqt-zhihu.html">读笔记 →</a></article>
+            <article class="lab-card" data-reveal><p class="lab-status">工程记录</p><h3>TOF-Acquisition</h3><p>C++、OpenCV 与 USB 通信组成的 TOF 相机数据采集和处理软件。</p><a href="posts/tof-acquisition.html">读笔记 →</a></article>
+            <article class="lab-card" data-reveal><p class="lab-status">工程记录</p><h3>MCF-Manager</h3><p>民事法律文书电子化管理系统，提供文件转换、管理和加密存储。</p><a href="posts/mcf-manager.html">读笔记 →</a></article>
         </section>
         <section class="section-block" data-reveal>
-            <div class="section-heading"><div><p class="eyebrow">Technical collection</p><h2>Things I watch</h2></div></div>
+            <div class="section-heading"><div><p class="eyebrow">Reading List</p><h2>我关注的工具</h2></div></div>
             <div class="post-grid">
-                <article class="post-card"><p class="post-meta">Reference</p><h3><a href="https://github.com/oct16/TimeCat" target="_blank" rel="noopener noreferrer">TimeCat</a></h3><p>值得关注的时间/记录相关项目。</p></article>
-                <article class="post-card"><p class="post-meta">Editor</p><h3><a href="https://github.com/marktext/marktext" target="_blank" rel="noopener noreferrer">marktext</a></h3><p>Markdown 编辑器项目。</p></article>
-                <article class="post-card"><p class="post-meta">Framework</p><h3><a href="https://github.com/vuejs/vue" target="_blank" rel="noopener noreferrer">Vue.js</a></h3><p>前端框架与响应式系统学习材料。</p></article>
+                <article class="post-card"><p class="post-meta">时间记录</p><h3><a href="https://github.com/oct16/TimeCat" target="_blank" rel="noopener noreferrer">TimeCat</a></h3><p>一款我关注的时间记录工具。</p></article>
+                <article class="post-card"><p class="post-meta">编辑器</p><h3><a href="https://github.com/marktext/marktext" target="_blank" rel="noopener noreferrer">marktext</a></h3><p>Markdown 编辑器项目。</p></article>
+                <article class="post-card"><p class="post-meta">前端框架</p><h3><a href="https://github.com/vuejs/vue" target="_blank" rel="noopener noreferrer">Vue.js</a></h3><p>我在这里学习前端框架和响应式系统。</p></article>
             </div>
         </section>
     </main>
-    <footer class="site-footer"><div><p class="eyebrow">Archive</p><h2>Projects become notes.</h2></div><div class="contact-grid"><a href="index.html">Home</a><a href="blog.html">Notes</a><a href="dashboard.html">Telemetry</a><a href="index.html#contact">Contact</a></div><p class="copyright">© 2026 Kirin.</p></footer>
+    <footer class="site-footer">
+        <p>© 2026 Kirin</p>
+        <nav aria-label="更多页面"><a href="index.html">首页</a><a href="gallery/index.html">创意画廊</a><a href="neighborhood/index.html">友邻</a><a href="index.html#contact">联系我</a></nav>
+    </footer>
     <script src="script.js"></script>
 </body>
 </html>

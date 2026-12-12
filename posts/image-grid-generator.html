@@ -1,3 +1,65 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="image-grid-generator 项目笔记：使用 Python 自动生成图片网格与批量排版。"><link rel="canonical" href="https://qilinbro.github.io/posts/image-grid-generator.html"><meta property="og:title" content="Generating Image Grids with Python | Kirin"><meta property="og:type" content="article"><title>Generating Image Grids with Python | Kirin</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head>
-<body><div class="reading-progress" aria-hidden="true"></div><nav class="site-nav" aria-label="主导航"><a class="brand-mark" href="../index.html">kirin<span>field notes</span></a><div class="nav-links"><a href="../blog.html">Notes</a><a href="../projects.html">Projects</a><a href="../gallery/index.html">Gallery</a></div></nav><main class="post-layout"><article class="post-article"><header class="post-header"><p class="eyebrow">Tool Note · Automation</p><h1>Generating Image Grids with Python</h1><p class="post-summary">image-grid-generator 是一个小工具练习：把重复的图片排版操作交给脚本。</p><div class="post-tags"><span>Python</span><span>Image Processing</span><span>Automation</span></div></header><section class="post-body"><p>很多有用的工具并不复杂，它们只是把重复动作变成可复用流程。图片网格生成器就是这样的项目：选择图片、确定网格、输出结果。</p><h2>工具感来自参数</h2><p>如果一个脚本只能处理一种情况，它更像 demo；如果它能清楚接收行列、间距、尺寸、输出路径，它就开始像工具。</p><h2>排版需要默认值</h2><p>自动化工具的默认值很重要。好的默认值能让第一次使用直接成功，再让高级用户逐步调整。</p><blockquote>小工具是学习工程设计的入口：输入、处理、输出、反馈，一个都不能少。</blockquote><h2>后续计划</h2><ul><li>增加更多布局策略。</li><li>支持批量目录输入。</li><li>输出适合博客封面的比例。</li></ul></section><nav class="post-nav"><a href="astar-pathfinding.html">← Previous</a><a href="mechanical-to-fullstack.html">Next →</a></nav></article><aside class="post-aside"><p class="eyebrow">Metadata</p><a href="../gallery/index.html">Visual Notebook</a><a href="../blog.html">Archive</a></aside></main><script src="../script.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="image-grid-generator 项目笔记：使用 Python 自动生成图片网格与批量排版。">
+    <meta name="theme-color" content="#faf9f1">
+    <link rel="canonical" href="https://qilinbro.github.io/posts/image-grid-generator.html">
+    <meta property="og:title" content="用 Python 批量拼图 | Kirin">
+    <meta property="og:description" content="image-grid-generator 项目笔记：使用 Python 自动生成图片网格与批量排版。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://qilinbro.github.io/posts/image-grid-generator.html">
+    <title>用 Python 批量拼图 | Kirin</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="journal journal-article">
+    <div class="reading-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <nav class="site-nav" aria-label="主导航">
+        <a class="brand-mark" href="../index.html" aria-label="Kirin 首页">
+            <img src="../images/signature.svg" width="102" height="44" alt="Kirin">
+        </a>
+        <div class="nav-links">
+            <a href="../blog.html" aria-current="page">手账</a>
+            <a href="../projects.html">项目</a>
+            <a href="../dashboard.html">统计</a>
+            <a href="../life/index.html">影集</a>
+        </div>
+    </nav>
+    <main id="main">
+        <article class="post-article">
+            <header class="post-header">
+                <p class="eyebrow"><a href="../blog.html">技术手账</a> &nbsp;/&nbsp; 工具开发</p>
+                <h1>用 Python 批量拼图</h1>
+                <p class="post-summary">用一组默认值解决图片网格的尺寸、行列和间距。</p>
+                <p class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 3 分钟</p>
+            </header>
+            <section class="post-body">
+                <p>很多有用的工具并不复杂，它们只是把重复动作变成可复用流程。图片网格生成器就是这样的项目：选择图片、确定网格、输出结果。</p>
+                <h2>工具感来自参数</h2>
+                <p>如果一个脚本只能处理一种情况，它更像 demo；如果它能清楚接收行列、间距、尺寸、输出路径，它就开始像工具。</p>
+                <h2>排版需要默认值</h2>
+                <p>自动化工具的默认值很重要。好的默认值能让第一次使用直接成功，再让高级用户逐步调整。</p>
+                <blockquote>小工具是学习工程设计的入口：输入、处理、输出、反馈，一个都不能少。</blockquote>
+                <h2>后续计划</h2>
+                <ul><li>增加更多布局策略。</li><li>支持批量目录输入。</li><li>输出适合博客封面的比例。</li></ul>
+            </section>
+            <nav class="post-nav" aria-label="翻阅手账">
+                <a href="astar-pathfinding.html">← 把 A* 寻路过程画出来</a>
+                <a href="mechanical-to-fullstack.html">从机械工程到全栈开发 →</a>
+            </nav>
+        </article>
+        <aside class="post-aside">
+            <div class="post-tags"><span>Python</span><span>Image Processing</span><span>Automation</span></div>
+            <a href="../gallery/index.html">创意画廊</a>
+            <a href="../blog.html">所有手账</a>
+        </aside>
+    </main>
+    <footer class="site-footer">
+        <p>© 2026 Kirin</p>
+        <nav aria-label="更多页面"><a href="../index.html">首页</a><a href="../gallery/index.html">创意画廊</a><a href="../neighborhood/index.html">友邻</a><a href="../index.html#contact">联系我</a></nav>
+    </footer>
+    <script src="../script.js"></script>
+</body>
+</html>

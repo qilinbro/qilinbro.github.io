@@ -4,26 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Kirin 关于 PyQt6 知乎客户端项目的技术笔记，记录 GUI、爬虫与工具体验设计。">
+    <meta name="theme-color" content="#faf9f1">
     <link rel="canonical" href="https://qilinbro.github.io/posts/pyqt-zhihu.html">
-    <meta property="og:title" content="Building a PyQt6 Zhihu Client | Kirin">
-    <meta property="og:description" content="把内容浏览、下载和桌面 GUI 结合起来的项目记录。">
+    <meta property="og:title" content="用 PyQt6 写一个知乎客户端 | Kirin">
+    <meta property="og:description" content="Kirin 关于 PyQt6 知乎客户端项目的技术笔记，记录 GUI、爬虫与工具体验设计。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://qilinbro.github.io/posts/pyqt-zhihu.html">
-    <title>Building a PyQt6 Zhihu Client | Kirin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>用 PyQt6 写一个知乎客户端 | Kirin</title>
     <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="journal journal-article">
     <div class="reading-progress" aria-hidden="true"></div>
-    <nav class="site-nav" aria-label="主导航"><a class="brand-mark" href="../index.html">kirin<span>field notes</span></a><div class="nav-links"><a href="../blog.html">Notes</a><a href="../projects.html">Projects</a><a href="../dashboard.html">Stats</a><a href="../index.html#contact">Contact</a></div></nav>
-    <main class="post-layout">
+    <a class="skip-link" href="#main">跳到正文</a>
+    <nav class="site-nav" aria-label="主导航">
+        <a class="brand-mark" href="../index.html" aria-label="Kirin 首页">
+            <img src="../images/signature.svg" width="102" height="44" alt="Kirin">
+        </a>
+        <div class="nav-links">
+            <a href="../blog.html" aria-current="page">手账</a>
+            <a href="../projects.html">项目</a>
+            <a href="../dashboard.html">统计</a>
+            <a href="../life/index.html">影集</a>
+        </div>
+    </nav>
+    <main id="main">
         <article class="post-article">
             <header class="post-header">
-                <p class="eyebrow">Project Note · Python GUI</p>
-                <h1>Building a PyQt6 Zhihu Client</h1>
-                <p class="post-summary">这个项目把内容浏览、下载和桌面 GUI 放进同一个工具里，是我理解“实用软件体验”的一次练习。</p>
-                <div class="post-tags"><span>Python</span><span>PyQt6</span><span>Web Crawler</span><span>GUI</span></div>
+                <p class="eyebrow"><a href="../blog.html">技术手账</a> &nbsp;/&nbsp; 桌面开发</p>
+                <h1>用 PyQt6 写一个知乎客户端</h1>
+                <p class="post-summary">把浏览和下载放进同一个窗口，给每次点击一个清楚的反馈。</p>
+                <p class="post-meta"><time datetime="2026-06-08">2026.06.08</time> · 6 分钟</p>
             </header>
             <section class="post-body">
                 <p>PyQt-Zhihu 的核心目标并不是炫技，而是把分散的操作收进一个稳定、可理解的桌面界面：浏览内容、触发下载、管理状态，以及给用户明确反馈。</p>
@@ -35,10 +45,20 @@
                 <h2>下一步</h2>
                 <p>我会继续整理项目结构，让错误处理、任务队列和离线缓存更清晰。它也会成为后续写 GUI 文章时的样本。</p>
             </section>
-            <nav class="post-nav"><a href="../blog.html">← Back to archive</a><a href="tof-acquisition.html">Next: TOF Acquisition →</a></nav>
+            <nav class="post-nav" aria-label="翻阅手账">
+                <a href="../blog.html">← 所有手账</a>
+                <a href="tof-acquisition.html">用 OpenCV 观察 TOF 相机的数据 →</a>
+            </nav>
         </article>
-        <aside class="post-aside"><p class="eyebrow">Metadata</p><a href="https://github.com/qilinbro/PyQt-Zhihu" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="../projects.html">Project archive</a></aside>
+        <aside class="post-aside">
+            <div class="post-tags"><span>Python</span><span>PyQt6</span><span>Web Crawler</span><span>GUI</span></div>
+            <a href="../projects.html">项目手册</a>
+        </aside>
     </main>
+    <footer class="site-footer">
+        <p>© 2026 Kirin</p>
+        <nav aria-label="更多页面"><a href="../index.html">首页</a><a href="../gallery/index.html">创意画廊</a><a href="../neighborhood/index.html">友邻</a><a href="../index.html#contact">联系我</a></nav>
+    </footer>
     <script src="../script.js"></script>
 </body>
 </html>

@@ -1,0 +1,91 @@
+/* Material 3 Expressive Web curves: https://m3.material.io/styles/motion/overview/specs */
+:root {
+  --md-motion-spatial-fast: 350ms cubic-bezier(.42, 1.67, .21, .9);
+  --md-motion-effects-fast: 150ms cubic-bezier(.31, .94, .34, 1);
+  --md-motion-effects-slow: 300ms cubic-bezier(.34, .88, .34, 1);
+  --md-state-hover: .08;
+  --md-state-pressed: .12;
+}
+
+.album-tools {
+  display: flex;
+  justify-content: flex-end;
+  padding: .35rem max(var(--gutter, 1.25rem), calc((100% - var(--content-width, 84rem)) / 2));
+  padding-block-end: 0;
+}
+
+.album-tools:has(> [hidden]) { display: none; }
+
+.motion-switch {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding: 0 .52rem 0 .7rem;
+  border: 0;
+  border-radius: 100vw;
+  background: none;
+  color: #46564c;
+  font: inherit;
+  font-size: .77rem;
+  cursor: pointer;
+}
+
+.motion-switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .3rem 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-motion-effects-fast);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .motion-switch:hover::before { opacity: var(--md-state-hover); }
+}
+
+.motion-switch:active::before { opacity: var(--md-state-pressed); }
+.motion-switch:focus-visible { outline: 2px solid #3c624c; outline-offset: 2px; }
+
+.motion-switch-track {
+  position: relative;
+  display: grid;
+  align-items: center;
+  inline-size: 2.33rem;
+  block-size: 1.32rem;
+  border: 1px solid #69786b;
+  border-radius: 100vw;
+  background: #e2e5db;
+  transition: background-color var(--md-motion-effects-fast), border-color var(--md-motion-effects-fast);
+}
+
+.motion-switch-thumb {
+  inline-size: .84rem;
+  block-size: .84rem;
+  margin-inline-start: .2rem;
+  border-radius: 50%;
+  background: #69786b;
+  transition: transform var(--md-motion-spatial-fast), background-color var(--md-motion-effects-fast);
+}
+
+.motion-switch[aria-checked="true"] .motion-switch-track {
+  border-color: #3e624e;
+  background: #3e624e;
+}
+
+.motion-switch[aria-checked="true"] .motion-switch-thumb {
+  background: #fbfaf3;
+  transform: translateX(1rem);
+}
+
+.motion-switch:active .motion-switch-thumb { scale: 1.08; }
+
+@media (prefers-reduced-motion: reduce) {
+  .album-tools { display: none; }
+  .motion-switch::before, .motion-switch-track, .motion-switch-thumb { transition: none; }
+}

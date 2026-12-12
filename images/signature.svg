@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 326" fill="none" color="#144839"><g id="ink" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <g class="letter">
+                  <path stroke-width="10" d="M36 205C17 192 89 137 155 97 235 49 303 22 290 49"/>
+                  <path stroke-width="14" d="M290 49C246 121 156 245 124 299"/>
+                  <path stroke-width="10" d="M124 299Q111 326 149 270"/>
+                  <path stroke-width="10" d="M455 16C421 20 253 140 177 208Q155 228 189 210C242 183 269 187 286 211"/>
+                  <path stroke-width="14" d="M286 211C316 249 336 278 390 273"/>
+                  <path stroke-width="10" d="M390 273Q440 270 536 244"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="14" d="M353 138C329 172 307 209 325 208"/>
+                  <path stroke-width="10" d="M325 208C343 207 389 164 407 137"/>
+                  <path stroke-width="14" d="M367 110l9-12"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="10" d="M407 137C423 105 385 134 405 139C413 141 430 130 429 140C429 150 385 205 410 200"/>
+                  <path stroke-width="10" d="M410 200C422 199 460 168 482 140"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="14" d="M490 126C467 158 446 196 464 194"/>
+                  <path stroke-width="10" d="M464 194C483 191 528 148 544 124"/>
+                  <path stroke-width="14" d="M505 98l10-13"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="14" d="M544 124C543 127 507 185 508 187"/>
+                  <path stroke-width="10" d="M508 187C559 127 603 94 585 129"/>
+                  <path stroke-width="14" d="M585 129C571 154 548 184 574 185"/>
+                  <path stroke-width="10" d="M574 185C604 187 684 131 751 102"/>
+                </g>
+              </g>
+            </svg>

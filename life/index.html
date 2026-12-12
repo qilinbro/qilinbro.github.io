@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="谢麒麟 Kirin 的生活影像志。在湖边等天黑，翻过雪山，再回到街灯亮起的地方。">
+  <title>谢麒麟 Kirin · 生活影像志</title>
+  <link rel="icon" href="./ridge.svg">
+  <link rel="preload" href="./media/cover-dusk.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./material-motion.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./viewer.css">
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script defer src="./vendor/ScrollTrigger.min.js"></script>
+  <script defer src="./main.js"></script>
+  <script defer src="./cover.js"></script>
+  <script defer src="./soundscape.js"></script>
+  <script defer src="./viewer.js"></script>
+  <script defer src="./terrain.js"></script>
+  <script defer src="./lake.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+  </svg>
+  <header class="hero" id="top" data-hero aria-labelledby="site-name">
+    <div class="scenery" data-hero-scene aria-hidden="true">
+      <div class="scene scene--dusk is-current" data-name="湖畔日暮">
+        <video data-src="./media/cover-dusk.mp4" poster="./media/cover-dusk.webp" muted loop playsinline preload="none"></video>
+        <canvas class="sky" aria-hidden="true"></canvas>
+      </div>
+      <div class="scene scene--summit" data-name="云上雪山">
+        <img src="./media/IMG_20261002_140453.webp" alt="" fetchpriority="low">
+        <canvas class="snow" aria-hidden="true"></canvas>
+      </div>
+      <div class="scene scene--meadow" data-name="湖边的树">
+        <video data-src="./media/cover-meadow.mp4" poster="./media/cover-meadow.webp" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="scene scene--rain" data-name="雨夜车窗">
+        <video data-src="./media/reel-04.mp4" poster="./media/reel-04.webp" muted loop playsinline preload="none"></video>
+      </div>
+    </div>
+    <button type="button" class="hero-surface" data-hero-toggle aria-label="暂停封面"></button>
+    <div class="masthead">
+      <div class="topbar">
+        <a class="brand" href="#top" aria-label="回到影像志封面" aria-current="location">
+          <span class="emblem" aria-hidden="true">
+            <img src="./ridge.svg" alt="">
+            <svg class="wordmark" viewBox="0 0 770 326" fill="none"><use href="#ink"/></svg>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="../index.html">主页</a>
+          <a href="#album">影集</a>
+          <button type="button" data-open-films aria-haspopup="dialog">短片</button>
+          <a href="#about">关于</a>
+        </nav>
+        <button type="button" class="sound" data-sound aria-label="开启声音" aria-pressed="false">
+          <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sound-label">声音<span data-sound-state>关</span></span>
+        </button>
+      </div>
+
+      <div class="identity" data-title>
+        <h1 id="site-name">
+          <span class="sr-only">谢麒麟 Kirin 的生活影像志</span>
+          <span class="signature-flight">
+            <svg class="autograph" viewBox="0 0 770 326" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g id="ink" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <g class="letter">
+                  <path stroke-width="4" d="M36 205C17 192 89 137 155 97 235 49 303 22 290 49"/>
+                  <path stroke-width="8" d="M290 49C246 121 156 245 124 299"/>
+                  <path stroke-width="3" d="M124 299Q111 326 149 270"/>
+                  <path stroke-width="5" d="M455 16C421 20 253 140 177 208Q155 228 189 210C242 183 269 187 286 211"/>
+                  <path stroke-width="7" d="M286 211C316 249 336 278 390 273"/>
+                  <path stroke-width="3" d="M390 273Q440 270 536 244"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="7" d="M353 138C329 172 307 209 325 208"/>
+                  <path stroke-width="4" d="M325 208C343 207 389 164 407 137"/>
+                  <path stroke-width="8" d="M367 110l9-12"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="6" d="M407 137C423 105 385 134 405 139C413 141 430 130 429 140C429 150 385 205 410 200"/>
+                  <path stroke-width="4" d="M410 200C422 199 460 168 482 140"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="7" d="M490 126C467 158 446 196 464 194"/>
+                  <path stroke-width="4" d="M464 194C483 191 528 148 544 124"/>
+                  <path stroke-width="8" d="M505 98l10-13"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="7" d="M544 124C543 127 507 185 508 187"/>
+                  <path stroke-width="4" d="M508 187C559 127 603 94 585 129"/>
+                  <path stroke-width="7" d="M585 129C571 154 548 184 574 185"/>
+                  <path stroke-width="3.5" d="M574 185C604 187 684 131 751 102"/>
+                </g>
+              </g>
+            </svg>
+          </span>
+          <span class="subtitle" aria-hidden="true"><span>谢麒麟</span><i></i><span>生活影像志</span></span>
+        </h1>
+      </div>
+    </div>
+
+    <div class="cover-tools">
+      <div class="transport">
+        <button type="button" class="circle" data-cover-prev aria-label="上一个镜头"><svg class="icon back"><use href="#forward"/></svg></button>
+        <button type="button" class="circle" data-cover-next aria-label="下一个镜头"><svg class="icon"><use href="#forward"/></svg></button>
+        <div class="counter" aria-hidden="true"><span data-cover-count>01</span><span class="clock"><i></i></span><span>04</span></div>
+      </div>
+      <a href="#album" class="scroll-cue">
+        <span>向下探索</span><svg class="icon down"><use href="#forward"/></svg>
+      </a>
+      <div class="previews" role="group" aria-label="切换封面镜头">
+        <button type="button" aria-label="湖畔日暮" aria-pressed="true"><img src="./media/cover-dusk.webp" alt=""></button>
+        <button type="button" aria-label="云上雪山" aria-pressed="false"><img src="./media/IMG_20261002_140453.webp" alt=""></button>
+        <button type="button" aria-label="湖边的树" aria-pressed="false"><img src="./media/cover-meadow.webp" alt=""></button>
+        <button type="button" aria-label="雨夜车窗" aria-pressed="false"><img src="./media/reel-04.webp" alt=""></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="album" id="album" aria-label="影集">
+    <canvas class="terrain" data-terrain="paper" aria-hidden="true"></canvas>
+    <div class="gallery" data-gallery>
+        <!-- gallery:start -->
+        <section class="spread-reel spread-reel--water" id="chapter-water" data-spread-reel data-terrain-window aria-label="湖光山色">
+          <div class="spread-track" id="spread-track-1" data-photo-track tabindex="0" role="group" aria-label="横向滑动浏览照片">
+            <div class="spread-slide" data-spread-slide>
+              <figure class="photo" style="--photo-ratio:1.7778">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20260928_170737.mp4" aria-label="播放动态照片：树木、远山和云朵倒映在平静的湖面上">
+                  <img src="./media/IMG_20260928_170737.webp" width="1600" height="900" loading="lazy" decoding="async" alt="树木、远山和云朵倒映在平静的湖面上">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：树木、远山和云朵倒映在平静的湖面上" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo" style="--photo-ratio:1.6648">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20260928_180339.mp4" aria-label="播放动态照片：一棵枝叶浓密的树站在水边，远处是山和云">
+                  <img src="./media/IMG_20260928_180339.webp" width="1480" height="889" loading="lazy" decoding="async" alt="一棵枝叶浓密的树站在水边，远处是山和云">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：一棵枝叶浓密的树站在水边，远处是山和云" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">01<span></span>湖光山色</p>
+                <p lang="en">Still Waters</p>
+              </div>
+            </div>
+            <div class="spread-slide spread-slide--reverse" data-spread-slide>
+              <figure class="photo" style="--photo-ratio:1.7767">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20260929_122242.mp4" aria-label="播放动态照片：横斜的树干下方是一片碧蓝的湖水">
+                  <img src="./media/IMG_20260929_122242.webp" width="1480" height="833" loading="lazy" decoding="async" alt="横斜的树干下方是一片碧蓝的湖水">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：横斜的树干下方是一片碧蓝的湖水" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo" style="--photo-ratio:1.7767">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261031_175126.mp4" aria-label="播放动态照片：灰色天光下，水波拍向近处的石岸">
+                  <img src="./media/IMG_20261031_175126.webp" width="1480" height="833" loading="lazy" decoding="async" alt="灰色天光下，水波拍向近处的石岸">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：灰色天光下，水波拍向近处的石岸" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">01<span></span>湖光山色</p>
+                <p lang="en">Still Waters</p>
+              </div>
+            </div>
+          </div>
+          <div class="reel-base">
+            <label class="month-picker">
+              <span>按月回看</span><svg class="icon down" aria-hidden="true"><use href="#forward"/></svg>
+              <select data-archive-picker aria-label="按月回看照片">
+                <option value="" selected disabled>按月回看</option>
+                <option value="2026-12">2026 年 12 月 · 1 张</option>
+                <option value="2026-11">2026 年 11 月 · 4 张</option>
+                <option value="2026-10">2026 年 10 月 · 10 张</option>
+                <option value="2026-09">2026 年 09 月 · 4 张</option>
+              </select>
+            </label>
+            <div class="page-turn">
+              <span data-page>01</span>
+              <button class="spread-meter" type="button" data-spread-toggle aria-controls="spread-track-1" aria-label="暂停本组照片自动切换" hidden>
+                <span class="spread-meter-fill" aria-hidden="true"></span>
+              </button>
+              <span>02</span>
+              <button type="button" data-back aria-label="上一页照片"><svg class="icon back"><use href="#forward"/></svg></button>
+              <button type="button" data-next aria-label="下一页照片"><svg class="icon"><use href="#forward"/></svg></button>
+            </div>
+          </div>
+        </section>
+        <section class="film-break film-break--street" data-title="穿过街巷">
+          <button class="film-surface" type="button" data-film-toggle aria-label="播放视频：行人穿过白墙街巷，镜头跟随脚步">
+            <video data-film-video data-src="./media/reel-01.mp4" poster="./media/reel-01.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </button>
+          <button type="button" class="enlarge" data-open-films aria-label="全屏观看穿过街巷" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+        </section>
+        <section class="spread-reel spread-reel--trail" id="chapter-trail" data-spread-reel data-terrain-window aria-label="林间来客">
+          <div class="spread-track" id="spread-track-2" data-photo-track tabindex="0" role="group" aria-label="横向滑动浏览照片">
+            <div class="spread-slide spread-slide--reverse" data-spread-slide>
+              <figure class="photo" style="--photo-ratio:1.7767">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261002_082237.mp4" aria-label="播放动态照片：草地山谷向远处延伸，两侧是覆满林木的山坡">
+                  <img src="./media/IMG_20261002_082237.webp" width="1480" height="833" loading="lazy" decoding="async" alt="草地山谷向远处延伸，两侧是覆满林木的山坡">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：草地山谷向远处延伸，两侧是覆满林木的山坡" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo photo--portrait" style="--photo-ratio:0.7000">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20260929_200404.mp4" aria-label="播放动态照片：一只深色小动物藏在绿叶之间">
+                  <img src="./media/IMG_20260929_200404.webp" width="1036" height="1480" loading="lazy" decoding="async" alt="一只深色小动物藏在绿叶之间">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：一只深色小动物藏在绿叶之间" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">02<span></span>林间来客</p>
+                <p lang="en">In the Wild</p>
+              </div>
+            </div>
+            <div class="spread-slide" data-spread-slide>
+              <figure class="photo" style="--photo-ratio:1.7703">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261002_150158.mp4" aria-label="播放动态照片：几只灰棕色动物在山脚草地上觅食">
+                  <img src="./media/IMG_20261002_150158.webp" width="1480" height="836" loading="lazy" decoding="async" alt="几只灰棕色动物在山脚草地上觅食">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：几只灰棕色动物在山脚草地上觅食" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo" style="--photo-ratio:1.3333">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261204_135639.mp4" aria-label="播放动态照片：一头深色牛卧在草地上，身后是青山">
+                  <img src="./media/IMG_20261204_135639.webp" width="1480" height="1110" loading="lazy" decoding="async" alt="一头深色牛卧在草地上，身后是青山">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：一头深色牛卧在草地上，身后是青山" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">02<span></span>林间来客</p>
+                <p lang="en">In the Wild</p>
+              </div>
+            </div>
+          </div>
+          <div class="reel-base">
+            <div class="page-turn">
+              <span data-page>01</span>
+              <button class="spread-meter" type="button" data-spread-toggle aria-controls="spread-track-2" aria-label="暂停本组照片自动切换" hidden>
+                <span class="spread-meter-fill" aria-hidden="true"></span>
+              </button>
+              <span>02</span>
+              <button type="button" data-back aria-label="上一页照片"><svg class="icon back"><use href="#forward"/></svg></button>
+              <button type="button" data-next aria-label="下一页照片"><svg class="icon"><use href="#forward"/></svg></button>
+            </div>
+          </div>
+        </section>
+        <section class="film-break film-break--prayer" data-title="转经筒">
+          <button class="film-surface" type="button" data-film-toggle aria-label="播放视频：红色围栏旁的一排铜色转经筒">
+            <video data-film-video data-src="./media/reel-02.mp4" poster="./media/reel-02.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </button>
+          <button type="button" class="enlarge" data-open-films aria-label="全屏观看转经筒" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+        </section>
+        <section class="spread-reel spread-reel--highlands" id="chapter-highlands" data-spread-reel data-terrain-window aria-label="云上之路">
+          <div class="spread-track" id="spread-track-3" data-photo-track tabindex="0" role="group" aria-label="横向滑动浏览照片">
+            <div class="spread-slide" data-spread-slide>
+              <figure class="photo" style="--photo-ratio:1.7703">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261002_140453.mp4" aria-label="播放动态照片：云层下连绵的雪山和裸露的山脊">
+                  <img src="./media/IMG_20261002_140453.webp" width="1480" height="836" loading="lazy" decoding="async" alt="云层下连绵的雪山和裸露的山脊">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：云层下连绵的雪山和裸露的山脊" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo photo--portrait" style="--photo-ratio:0.5622">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261002_133709.mp4" aria-label="播放动态照片：一人沿碎石山路向上走，前方红旗飘动">
+                  <img src="./media/IMG_20261002_133709.webp" width="832" height="1480" loading="lazy" decoding="async" alt="一人沿碎石山路向上走，前方红旗飘动">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：一人沿碎石山路向上走，前方红旗飘动" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">03<span></span>云上之路</p>
+                <p lang="en">Above the Clouds</p>
+              </div>
+            </div>
+            <div class="spread-slide spread-slide--reverse" data-spread-slide>
+              <figure class="photo" style="--photo-ratio:1.7767">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261002_155232.mp4" aria-label="播放动态照片：林木间露出覆雪的山峰">
+                  <img src="./media/IMG_20261002_155232.webp" width="1480" height="833" loading="lazy" decoding="async" alt="林木间露出覆雪的山峰">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：林木间露出覆雪的山峰" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo photo--portrait" style="--photo-ratio:0.5622">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261002_115220.mp4" aria-label="播放动态照片：山湖边的人举起红旗，身后是岩石山坡">
+                  <img src="./media/IMG_20261002_115220.webp" width="832" height="1480" loading="lazy" decoding="async" alt="山湖边的人举起红旗，身后是岩石山坡">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：山湖边的人举起红旗，身后是岩石山坡" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">03<span></span>云上之路</p>
+                <p lang="en">Above the Clouds</p>
+              </div>
+            </div>
+            <div class="spread-slide" data-spread-slide>
+              <figure class="photo" style="--photo-ratio:1.7703">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261001_154730.mp4" aria-label="播放动态照片：红墙黄瓦的建筑层叠在山坡上">
+                  <img src="./media/IMG_20261001_154730.webp" width="1480" height="836" loading="lazy" decoding="async" alt="红墙黄瓦的建筑层叠在山坡上">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：红墙黄瓦的建筑层叠在山坡上" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo" style="--photo-ratio:1.7703">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261001_165141.mp4" aria-label="播放动态照片：群山围绕着细长的水面，厚云笼罩山谷">
+                  <img src="./media/IMG_20261001_165141.webp" width="1480" height="836" loading="lazy" decoding="async" alt="群山围绕着细长的水面，厚云笼罩山谷">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：群山围绕着细长的水面，厚云笼罩山谷" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">03<span></span>云上之路</p>
+                <p lang="en">Above the Clouds</p>
+              </div>
+            </div>
+          </div>
+          <div class="reel-base">
+            <div class="page-turn">
+              <span data-page>01</span>
+              <button class="spread-meter" type="button" data-spread-toggle aria-controls="spread-track-3" aria-label="暂停本组照片自动切换" hidden>
+                <span class="spread-meter-fill" aria-hidden="true"></span>
+              </button>
+              <span>03</span>
+              <button type="button" data-back aria-label="上一页照片"><svg class="icon back"><use href="#forward"/></svg></button>
+              <button type="button" data-next aria-label="下一页照片"><svg class="icon"><use href="#forward"/></svg></button>
+            </div>
+          </div>
+        </section>
+        <section class="film-break film-break--riding" data-title="草原上的午后">
+          <button class="film-surface" type="button" data-film-toggle aria-label="播放视频：骑马经过开阔的草地">
+            <video data-film-video data-src="./media/reel-03.mp4" poster="./media/reel-03.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </button>
+          <button type="button" class="enlarge" data-open-films aria-label="全屏观看草原上的午后" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+        </section>
+        <section class="spread-reel spread-reel--daily" id="chapter-daily" data-spread-reel data-terrain-window aria-label="人间烟火">
+          <div class="spread-track" id="spread-track-4" data-photo-track tabindex="0" role="group" aria-label="横向滑动浏览照片">
+            <div class="spread-slide spread-slide--reverse" data-spread-slide>
+              <figure class="photo" style="--photo-ratio:1.3333">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261128_070425.mp4" aria-label="播放动态照片：太阳悬在城市建筑的剪影上方">
+                  <img src="./media/IMG_20261128_070425.webp" width="1480" height="1110" loading="lazy" decoding="async" alt="太阳悬在城市建筑的剪影上方">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：太阳悬在城市建筑的剪影上方" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo photo--portrait" style="--photo-ratio:0.7527">
+                <div class="photo-media"><img src="./media/IMG_20261017_173218.webp" width="1114" height="1480" loading="lazy" decoding="async" alt="树的剪影映在橙红色的晚霞前"></div>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：树的剪影映在橙红色的晚霞前" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">04<span></span>人间烟火</p>
+                <p lang="en">Back Home</p>
+              </div>
+            </div>
+            <div class="spread-slide" data-spread-slide>
+              <figure class="photo photo--portrait" style="--photo-ratio:0.7500">
+                <div class="photo-media"><img src="./media/IMG_20261128_094253.webp" width="1110" height="1480" loading="lazy" decoding="async" alt="红叶铺展开来，枝梢间露出蓝天和屋檐"></div>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：红叶铺展开来，枝梢间露出蓝天和屋檐" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo photo--portrait" style="--photo-ratio:0.7500">
+                <div class="photo-media"><img src="./media/IMG_20261121_185521.webp" width="1110" height="1480" loading="lazy" decoding="async" alt="餐桌上的长盘里摆着切片刺身"></div>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：餐桌上的长盘里摆着切片刺身" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">04<span></span>人间烟火</p>
+                <p lang="en">Back Home</p>
+              </div>
+            </div>
+            <div class="spread-slide spread-slide--reverse" data-spread-slide>
+              <figure class="photo photo--portrait" style="--photo-ratio:0.5622">
+                <button type="button" class="photo-media" data-photo-trigger data-motion="./media/IMG_20261129_181511.mp4" aria-label="播放动态照片：夜色中亮起灯光的多层传统建筑">
+                  <img src="./media/IMG_20261129_181511.webp" width="832" height="1480" loading="lazy" decoding="async" alt="夜色中亮起灯光的多层传统建筑">
+                </button>
+                <button type="button" class="enlarge" data-enlarge aria-label="放大查看：夜色中亮起灯光的多层传统建筑" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+              </figure>
+              <figure class="photo photo--echo" style="--photo-ratio:1.7778" aria-hidden="true">
+                <div class="photo-media"><img src="./media/cover-dusk.webp" width="1920" height="1080" loading="lazy" decoding="async" alt=""></div>
+              </figure>
+              <div class="spread-verse" aria-hidden="true">
+                <p class="folio">04<span></span>人间烟火</p>
+                <p lang="en">Back Home</p>
+              </div>
+            </div>
+          </div>
+          <div class="reel-base">
+            <div class="page-turn">
+              <span data-page>01</span>
+              <button class="spread-meter" type="button" data-spread-toggle aria-controls="spread-track-4" aria-label="暂停本组照片自动切换" hidden>
+                <span class="spread-meter-fill" aria-hidden="true"></span>
+              </button>
+              <span>03</span>
+              <button type="button" data-back aria-label="上一页照片"><svg class="icon back"><use href="#forward"/></svg></button>
+              <button type="button" data-next aria-label="下一页照片"><svg class="icon"><use href="#forward"/></svg></button>
+            </div>
+          </div>
+        </section>
+        <section class="film-break film-break--closing" data-title="雨夜归途">
+          <button class="film-surface" type="button" data-film-toggle aria-label="播放视频：车窗上的雨珠，窗外晕开的街灯和红色车灯">
+            <video data-film-video data-src="./media/reel-04.mp4" poster="./media/reel-04.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </button>
+          <button type="button" class="enlarge" data-open-films aria-label="全屏观看雨夜归途" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+        </section>
+        <script type="application/json" id="photo-archive">{"2026-12":[{"day":"2026-12-04","image":"IMG_20261204_135639.webp","motion":"IMG_20261204_135639.mp4","alt":"一头深色牛卧在草地上，身后是青山"}],"2026-11":[{"day":"2026-11-29","image":"IMG_20261129_181511.webp","motion":"IMG_20261129_181511.mp4","alt":"夜色中亮起灯光的多层传统建筑"},{"day":"2026-11-28","image":"IMG_20261128_094253.webp","motion":null,"alt":"红叶铺展开来，枝梢间露出蓝天和屋檐"},{"day":"2026-11-28","image":"IMG_20261128_070425.webp","motion":"IMG_20261128_070425.mp4","alt":"太阳悬在城市建筑的剪影上方"},{"day":"2026-11-21","image":"IMG_20261121_185521.webp","motion":null,"alt":"餐桌上的长盘里摆着切片刺身"}],"2026-10":[{"day":"2026-10-31","image":"IMG_20261031_175126.webp","motion":"IMG_20261031_175126.mp4","alt":"灰色天光下，水波拍向近处的石岸"},{"day":"2026-10-17","image":"IMG_20261017_173218.webp","motion":null,"alt":"树的剪影映在橙红色的晚霞前"},{"day":"2026-10-02","image":"IMG_20261002_155232.webp","motion":"IMG_20261002_155232.mp4","alt":"林木间露出覆雪的山峰"},{"day":"2026-10-02","image":"IMG_20261002_150158.webp","motion":"IMG_20261002_150158.mp4","alt":"几只灰棕色动物在山脚草地上觅食"},{"day":"2026-10-02","image":"IMG_20261002_140453.webp","motion":"IMG_20261002_140453.mp4","alt":"云层下连绵的雪山和裸露的山脊"},{"day":"2026-10-02","image":"IMG_20261002_133709.webp","motion":"IMG_20261002_133709.mp4","alt":"一人沿碎石山路向上走，前方红旗飘动"},{"day":"2026-10-02","image":"IMG_20261002_115220.webp","motion":"IMG_20261002_115220.mp4","alt":"山湖边的人举起红旗，身后是岩石山坡"},{"day":"2026-10-02","image":"IMG_20261002_082237.webp","motion":"IMG_20261002_082237.mp4","alt":"草地山谷向远处延伸，两侧是覆满林木的山坡"},{"day":"2026-10-01","image":"IMG_20261001_165141.webp","motion":"IMG_20261001_165141.mp4","alt":"群山围绕着细长的水面，厚云笼罩山谷"},{"day":"2026-10-01","image":"IMG_20261001_154730.webp","motion":"IMG_20261001_154730.mp4","alt":"红墙黄瓦的建筑层叠在山坡上"}],"2026-09":[{"day":"2026-09-29","image":"IMG_20260929_200404.webp","motion":"IMG_20260929_200404.mp4","alt":"一只深色小动物藏在绿叶之间"},{"day":"2026-09-29","image":"IMG_20260929_122242.webp","motion":"IMG_20260929_122242.mp4","alt":"横斜的树干下方是一片碧蓝的湖水"},{"day":"2026-09-28","image":"IMG_20260928_180339.webp","motion":"IMG_20260928_180339.mp4","alt":"一棵枝叶浓密的树站在水边，远处是山和云"},{"day":"2026-09-28","image":"IMG_20260928_170737.webp","motion":"IMG_20260928_170737.mp4","alt":"树木、远山和云朵倒映在平静的湖面上"}]}</script>
+        <!-- gallery:end -->
+    </div>
+    <section class="afterword" id="about" aria-labelledby="about-title" data-animated-scene>
+      <div class="afterword-backdrop">
+        <canvas data-animated-background aria-hidden="true"></canvas>
+      </div>
+      <div class="note">
+        <div>
+          <h2 id="about-title">你好，我是谢麒麟。</h2>
+          <p>我喜欢照片里多出来的那几秒。<br>湖水还在动，风还没停，<br>走在前面的人刚好回头。</p>
+          <svg class="byline" viewBox="0 0 770 326" aria-hidden="true" fill="none"><use href="#ink"/></svg>
+        </div>
+        <figure>
+          <img src="./media/IMG_20261002_115220.webp" alt="湖边举起红旗的人" loading="lazy">
+        </figure>
+      </div>
+      <footer>
+        <div class="colophon">© 2026 Kirin</div>
+        <button class="motion-switch" type="button" role="switch" data-paper-toggle aria-checked="true" hidden>
+          <span>背景动画</span>
+          <span class="motion-switch-track" aria-hidden="true"><span class="motion-switch-thumb"></span></span>
+        </button>
+        <a href="#top">回到顶部 <svg class="icon up"><use href="#forward"/></svg></a>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="viewer" aria-label="放映室">
+    <div class="viewer-bar">
+      <div><span data-view-name></span><span data-view-index></span></div>
+      <button type="button" class="circle" data-view-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div class="viewer-focus" data-focus></div>
+    <div class="viewer-control">
+      <button type="button" class="circle" data-view-prev aria-label="上一项"><svg class="icon back"><use href="#forward"/></svg></button>
+      <div class="viewer-thumbs"></div>
+      <button type="button" class="circle" data-view-next aria-label="下一项"><svg class="icon"><use href="#forward"/></svg></button>
+    </div>
+  </dialog>
+  <div class="sr-only" data-media-status role="status"></div>
+</body>
+</html>

@@ -1,223 +1,201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kirin 的个人 Blog：记录全栈开发学习、机械工程思考、项目日志与生活灵感。">
-    <link rel="canonical" href="https://qilinbro.github.io/">
-    <meta property="og:title" content="Kirin | Field Notes">
-    <meta property="og:description" content="代码、机械、工具与成长路上的工程手账。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://qilinbro.github.io/">
-    <title>Kirin | Field Notes</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0970d0">
+  <title>谢麒麟 Kirin · 夏日手记</title>
+  <meta name="description" content="谢麒麟的个人网站。湖边的风、山里的几秒钟，还有我的开源项目与工程手账。">
+  <meta property="og:title" content="Kirin · 夏日手记">
+  <meta property="og:image" content="https://qilinbro.github.io/images/day.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="life/ridge.svg">
+  <link rel="preload" as="image" href="images/day-tall.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="images/day.webp" media="(aspect-ratio > 1/1)">
+  <link rel="stylesheet" href="summer.css">
+  <script defer src="life/vendor/gsap.min.js"></script>
+  <script defer src="life/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="life/soundscape.js"></script>
+  <script defer src="js/summer.js"></script>
+  <script defer src="js/scene.min.js"></script>
 </head>
-<body class="home-page">
-    <a class="skip-link" href="#main">跳到正文</a>
-    <nav class="site-nav" aria-label="主导航">
-        <a class="brand-mark" href="index.html" aria-current="page">kirin<span>field notes</span></a>
-        <div class="nav-links">
-            <a href="blog.html">Notes</a>
-            <a href="projects.html">Projects</a>
-            <a href="dashboard.html">Stats</a>
-            <a href="gallery/index.html">Gallery</a>
-            <a href="neighborhood/index.html">Neighbors</a>
-            <a href="#contact">Contact</a>
-        </div>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10h28M20 2l9 8-9 8"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5v2.2m0 16.6v2.2M1.5 12h2.2m16.6 0h2.2M4.5 4.5l1.6 1.6m11.8 11.8 1.6 1.6M4.5 19.5l1.6-1.6M17.9 6.1l1.6-1.6"/></symbol>
+    <symbol id="dusk" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M7 16a5 5 0 0 1 10 0M12 4v3M3.5 8l2 2m13 0 2-2M1.5 12h2m17 0h2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M10 2.7a9.3 9.3 0 1 0 11.3 11.6A8.3 8.3 0 0 1 10 2.7Z"/><path d="M18 3v6m-3-3h6"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .4a11.9 11.9 0 0 0-3.76 23.19c.6.1.82-.26.82-.57v-2.2c-3.34.72-4.04-1.42-4.04-1.42-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.1-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.43 11.43 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.19.77.84 1.24 1.92 1.24 3.23 0 4.61-2.81 5.63-5.48 5.93.43.37.81 1.1.81 2.22v3.26c0 .32.22.68.83.57A11.9 11.9 0 0 0 12 .4Z"/></symbol>
+  </svg>
+  <a class="skip" href="#life">跳过封面</a>
+  <header class="mast">
+    <a class="logo" href="#home" aria-label="Kirin 首页">
+      <img src="life/ridge.svg" alt="" width="44"><img src="images/signature.svg" alt="Kirin" width="89">
+    </a>
+    <nav id="mobile-nav" aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a><a href="#life">影集</a><a href="#work">项目</a><a href="#notes">手账</a><a href="#contact">关于</a>
     </nav>
-    <div class="standby-gear-stage" aria-hidden="true">
-        <div class="paper-gear-cloud gear-cloud-a"></div>
-        <div class="paper-gear-cloud gear-cloud-b"></div>
-        <div class="standby-gear-sheet">
-            <div class="gear-cluster" aria-hidden="true">
-                <span class="paper-gear gear-large"></span>
-                <span class="paper-gear gear-medium"></span>
-                <span class="paper-gear gear-small"></span>
-                <span class="paper-gear gear-tiny"></span>
-            </div>
-            <div class="standby-caption">
-                <p class="eyebrow">paper mechanics / standby</p>
-                <strong>Thoughts turn into structure.</strong>
-            </div>
-        </div>
+    <div class="utilities">
+      <a href="https://github.com/qilinbro" aria-label="GitHub 个人主页" target="_blank" rel="noopener"><svg class="icon"><use href="#git"/></svg></a>
+      <button data-sound type="button" aria-label="开启声音" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+      <button type="button" class="menu" aria-controls="mobile-nav" aria-expanded="false" aria-label="展开导航"><i></i><i></i></button>
     </div>
-    <main id="main">
-        <header class="hero section-grid" data-reveal>
-            <div class="hero-copy">
-                <p class="eyebrow">Personal Blog / Mechanical Field Notes</p>
-                <h1>Kirin keeps field notes on code, machines, tools, and becoming a full-stack engineer.</h1>
-                <p class="hero-lede">Hi there! I'm Kirin — a student exploring full-stack development and mechanical engineering. I build useful tools, visual experiments, and elegant solutions while keeping curiosity alive.</p>
-                <div class="hero-actions">
-                    <a class="button primary" href="blog.html">Read the notes</a>
-                    <a class="button ghost" href="projects.html">Open lab archive</a>
-                </div>
-            </div>
-            <aside class="specimen-card" aria-label="个人资料卡">
-                <div class="profile-image-container">
-                    <img src="images/kirinbao.jpg" alt="Kirin profile photo" class="profile-image" width="220" height="220">
-                </div>
-                <dl class="spec-list">
-                    <div><dt>alias</dt><dd>kirin</dd></div>
-                    <div><dt>status</dt><dd>Student</dd></div>
-                    <div><dt>domain</dt><dd>Full-stack / Mechanical</dd></div>
-                    <div><dt>mode</dt><dd>Learning in public</dd></div>
-                </dl>
-            </aside>
-        </header>
-
-        <section class="section-block" data-reveal>
-            <div class="section-heading">
-                <p class="eyebrow">Recent notebook entries</p>
-                <h2>Featured Notes</h2>
-                <a class="text-link" href="blog.html">全部文章 →</a>
-            </div>
-            <div class="post-grid featured-grid">
-                <article class="post-card is-featured" data-tags="Python GUI PyQt6">
-                    <span class="card-index">01</span>
-                    <p class="post-meta">Project Note · 2026.06.08 · 6 min</p>
-                    <h3><a href="posts/pyqt-zhihu.html">Building a PyQt6 Zhihu Client</a></h3>
-                    <p>把内容浏览、下载和桌面 GUI 结合起来：一个关于 PyQt6、爬虫与工具体验的项目记录。</p>
-                    <div class="tag-row"><span>Python</span><span>PyQt6</span><span>GUI</span></div>
-                </article>
-                <article class="post-card" data-tags="C++ OpenCV Hardware">
-                    <span class="card-index">02</span>
-                    <p class="post-meta">Lab Log · 2026.06.08 · 5 min</p>
-                    <h3><a href="posts/tof-acquisition.html">Capturing TOF Camera Data</a></h3>
-                    <p>从 USB 通信到实时图像处理，记录 TOF 相机采集软件背后的工程拆解。</p>
-                    <div class="tag-row"><span>C++</span><span>OpenCV</span><span>Hardware</span></div>
-                </article>
-                <article class="post-card" data-tags="Algorithm Python Visualization">
-                    <span class="card-index">03</span>
-                    <p class="post-meta">Algorithm · 2026.06.08 · 4 min</p>
-                    <h3><a href="posts/astar-pathfinding.html">Visualizing A* Pathfinding</a></h3>
-                    <p>把启发式、障碍物和路径回溯做成可观察的算法笔记，让抽象搜索变得可见。</p>
-                    <div class="tag-row"><span>Algorithm</span><span>Python</span><span>Path Planning</span></div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section-block lab-section" data-reveal>
-            <div class="section-heading">
-                <p class="eyebrow">Artifacts from the workbench</p>
-                <h2>Lab Archive</h2>
-                <a class="text-link" href="projects.html">查看项目 →</a>
-            </div>
-            <div class="lab-grid">
-                <article class="lab-card">
-                    <p class="lab-status">Published</p>
-                    <h3>PyQt-Zhihu</h3>
-                    <p>基于 PyQt6 的知乎客户端，支持内容浏览和下载。</p>
-                    <a href="https://github.com/qilinbro/PyQt-Zhihu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </article>
-                <article class="lab-card">
-                    <p class="lab-status">Published</p>
-                    <h3>TOF-Acquisition</h3>
-                    <p>TOF 相机数据采集与实时处理软件，连接硬件、图像和工程调试。</p>
-                    <a href="https://github.com/qilinbro/TOF-Acquisition" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </article>
-                <article class="lab-card">
-                    <p class="lab-status">Published</p>
-                    <h3>MCF-Manager</h3>
-                    <p>民事法律文书电子化管理系统，处理文件转换、管理和加密存储。</p>
-                    <a href="https://github.com/qilinbro/MCF-Manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </article>
-                <article class="lab-card">
-                    <p class="lab-status">Experiment</p>
-                    <h3>Creative Gallery</h3>
-                    <p>HTML5、CSS3 与 JavaScript 组成的触摸滑动画廊实验。</p>
-                    <a href="gallery/index.html">View gallery →</a>
-                </article>
-            </div>
-        </section>
-
-        <section class="section-block telemetry-section" data-reveal>
-            <div class="section-heading">
-                <p class="eyebrow">Coding telemetry</p>
-                <h2>Stats from the desk</h2>
-                <a class="text-link" href="dashboard.html">详细统计 →</a>
-            </div>
-            <div class="charts-container">
-                <figure>
-                    <figcaption class="sr-only">WakaTime 编程语言统计</figcaption>
-                    <embed src="https://wakatime.com/share/@ec44fecf-e2f0-4f10-b281-af54555dfc52/2f8d95e8-e9d0-4898-838e-23bf6a7707d2.svg" title="WakaTime 编程语言统计"></embed>
-                </figure>
-                <figure>
-                    <figcaption class="sr-only">WakaTime 编程时间统计</figcaption>
-                    <embed src="https://wakatime.com/share/@ec44fecf-e2f0-4f10-b281-af54555dfc52/e87422f7-933b-4283-ba9c-4fedfd4c3fc9.svg" title="WakaTime 编程时间统计"></embed>
-                </figure>
-            </div>
-        </section>
-
-        <section class="section-block" data-reveal>
-            <div class="section-heading">
-                <p class="eyebrow">README data board</p>
-                <h2>GitHub signals</h2>
-                <a class="text-link" href="dashboard.html">全部图表 →</a>
-            </div>
-            <div class="github-chart-grid home-chart-grid">
-                <article class="github-chart-card wide">
-                    <h3>GitHub Stats</h3>
-                    <picture>
-                        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-sigma-five.vercel.app/api?username=qilinbro&show_icons=true&theme=tokyonight&hide_border=true&locale=cn&bg_color=0000">
-                        <img src="https://github-readme-stats-sigma-five.vercel.app/api?username=qilinbro&show_icons=true&hide_border=true&locale=cn&bg_color=0000" alt="Kirin GitHub stats" loading="lazy">
-                    </picture>
-                </article>
-                <article class="github-chart-card wide">
-                    <h3>Top Languages</h3>
-                    <picture>
-                        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=qilinbro&layout=compact&theme=tokyonight&hide_border=true&locale=cn&bg_color=0000">
-                        <img src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=qilinbro&layout=compact&hide_border=true&locale=cn&bg_color=0000" alt="Kirin top languages" loading="lazy">
-                    </picture>
-                </article>
-                <article class="github-chart-card full">
-                    <h3>Activity Graph</h3>
-                    <picture>
-                        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=qilinbro&theme=tokyo-night&hide_border=true&bg_color=0000">
-                        <img src="https://github-readme-activity-graph.vercel.app/graph?username=qilinbro&theme=github-light&hide_border=true&bg_color=0000" alt="Kirin GitHub activity graph" loading="lazy">
-                    </picture>
-                </article>
-            </div>
-        </section>
-
-        <section class="section-block" data-reveal>
-            <div class="section-heading">
-                <p class="eyebrow">Visual notebook</p>
-                <h2>Images between builds</h2>
-                <a class="text-link" href="gallery/index.html">打开画廊 →</a>
-            </div>
-            <div class="gallery-strip">
-                <img src="gallery/assets/image/1.png" alt="画廊作品缩略图 1" loading="lazy">
-                <img src="gallery/assets/image/2.png" alt="画廊作品缩略图 2" loading="lazy">
-                <img src="gallery/assets/image/3.png" alt="画廊作品缩略图 3" loading="lazy">
-                <img src="gallery/assets/image/4.png" alt="画廊作品缩略图 4" loading="lazy">
-                <img src="gallery/assets/image/5.png" alt="画廊作品缩略图 5" loading="lazy">
-                <img src="gallery/assets/image/6.png" alt="画廊作品缩略图 6" loading="lazy">
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact" class="site-footer" data-reveal>
-        <div>
-            <p class="eyebrow">Contact console</p>
-            <h2>Let's connect.</h2>
-            <p>如果你也喜欢代码、机械结构、工具实验或者个人网站，欢迎来交换笔记。</p>
+  </header>
+  <main>
+    <section id="home" class="cover" data-light="day" aria-label="夏日湖畔">
+      <div class="view" aria-hidden="true">
+        <picture class="sky sky-day"><source media="(max-aspect-ratio: 1/1)" srcset="images/day-tall.webp"><img alt="" src="images/day.webp" fetchpriority="high"></picture>
+        <picture class="sky sky-dusk"><source media="(max-aspect-ratio: 1/1)" srcset="images/dusk-tall.webp"><img alt="" src="images/dusk.webp" fetchpriority="low"></picture>
+        <picture class="sky sky-night"><source media="(max-aspect-ratio: 1/1)" srcset="images/night-tall.webp"><img alt="" src="images/night.webp" fetchpriority="low"></picture>
+        <canvas></canvas>
+      </div>
+      <div class="heading">
+        <h1><span class="sr">谢麒麟 Kirin</span>
+          <svg class="ink" aria-hidden="true" viewBox="0 0 770 326" fill="none"><g id="ink" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <g class="letter">
+                  <path stroke-width="4" d="M36 205C17 192 89 137 155 97 235 49 303 22 290 49"/>
+                  <path stroke-width="8" d="M290 49C246 121 156 245 124 299"/>
+                  <path stroke-width="3" d="M124 299Q111 326 149 270"/>
+                  <path stroke-width="5" d="M455 16C421 20 253 140 177 208Q155 228 189 210C242 183 269 187 286 211"/>
+                  <path stroke-width="7" d="M286 211C316 249 336 278 390 273"/>
+                  <path stroke-width="3" d="M390 273Q440 270 536 244"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="7" d="M353 138C329 172 307 209 325 208"/>
+                  <path stroke-width="4" d="M325 208C343 207 389 164 407 137"/>
+                  <path stroke-width="8" d="M367 110l9-12"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="6" d="M407 137C423 105 385 134 405 139C413 141 430 130 429 140C429 150 385 205 410 200"/>
+                  <path stroke-width="4" d="M410 200C422 199 460 168 482 140"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="7" d="M490 126C467 158 446 196 464 194"/>
+                  <path stroke-width="4" d="M464 194C483 191 528 148 544 124"/>
+                  <path stroke-width="8" d="M505 98l10-13"/>
+                </g>
+                <g class="letter">
+                  <path stroke-width="7" d="M544 124C543 127 507 185 508 187"/>
+                  <path stroke-width="4" d="M508 187C559 127 603 94 585 129"/>
+                  <path stroke-width="7" d="M585 129C571 154 548 184 574 185"/>
+                  <path stroke-width="3.5" d="M574 185C604 187 684 131 751 102"/>
+                </g>
+              </g></svg>
+        </h1>
+        <svg class="paper-flight" viewBox="0 0 236 124" fill="none" aria-hidden="true">
+          <path class="thread" d="M2 115C58 115 124 93 108 61C95 37 68 62 94 77Q133 99 196 32" stroke="currentColor" stroke-width="1.75" stroke-dasharray="6 7" stroke-linecap="round"/>
+          <g class="plane">
+            <path fill="#fffcdf" d="m167 23 66-19-18 54-20-21-11 6 2-14Z"/>
+            <path fill="#8ac4e2" d="m186 29 47-25-38 33-11 6Z"/>
+            <path fill="#4b85b6" d="m184 43 8-11 4 5Z"/>
+            <path fill="#fff" d="M192 32 233 4l-18 54Z"/>
+          </g>
+        </svg>
+        <p>谢麒麟<i></i>代码与生活手记</p>
+      </div>
+      <div class="controls">
+        <div class="hours glass" role="group" aria-label="切换湖景时分">
+          <button type="button" data-at="day" title="晴昼" aria-label="晴昼" aria-pressed="true"><svg class="icon"><use href="#sun"/></svg></button>
+          <button type="button" data-at="dusk" title="黄昏" aria-label="黄昏" aria-pressed="false"><svg class="icon"><use href="#dusk"/></svg></button>
+          <button type="button" data-at="night" title="星夜" aria-label="星夜" aria-pressed="false"><svg class="icon"><use href="#moon"/></svg></button>
         </div>
-        <div class="contact-grid">
-            <a href="https://github.com/qilinbro" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="mailto:qilinxie05@gmail.com">Email</a>
-            <a href="https://www.instagram.com/kirenxie/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.douyin.com/user/MS4wLjABAAAAljkXghE_MVrQ_LuS8sIMHVW2Ysq53ijNNZAPqfyvF5WY56izdfcCfR3o91V9P5G6?from_tab_name=main" target="_blank" rel="noopener noreferrer">抖音</a>
-            <a href="https://www.youtube.com/@kirenbro" target="_blank" rel="noopener noreferrer">YouTube</a>
-            <button type="button" data-copy="kirinbro">WeChat: kirinbro</button>
-            <button type="button" data-copy="42271875144">RedNote: 42271875144</button>
-            <button type="button" data-copy="3221565903">QQ: 3221565903</button>
-        </div>
-        <p class="copyright">© 2026 Kirin. Built as static field notes on GitHub Pages.</p>
-    </footer>
+        <a class="explore" href="#life">向下探索<svg viewBox="0 0 20 14" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg></a>
+        <button type="button" class="cinema glass" aria-label="只看风景" title="只看风景" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg>
+        </button>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="sheet life" id="life">
+      <div class="inner">
+        <div class="intro">
+          <p class="folio">01 <span></span> Life in motion</p>
+          <h2>生活影集</h2>
+          <p>我喜欢照片里多出来的那几秒。<br>湖水还在动，风还没停，<br>走在前面的人刚好回头。</p>
+          <a class="more" href="life/index.html">翻开影集 <svg><use href="#arrow"/></svg></a>
+        </div>
+        <div class="prints">
+          <a class="print peaks" href="life/index.html#chapter-highlands"><img loading="lazy" src="life/media/IMG_20261002_140453.webp" alt="云下的雪山"></a>
+          <a class="print valley" href="life/index.html#album"><video muted loop playsinline preload="none" poster="life/media/IMG_20260928_170737.webp" data-loop="life/media/IMG_20260928_170737.mp4" aria-label="云和远山在湖面的倒影"></video></a>
+          <a class="print climbing" href="life/index.html#chapter-highlands"><video muted loop playsinline preload="none" poster="life/media/IMG_20261002_133709.webp" data-loop="life/media/IMG_20261002_133709.mp4" aria-label="翻过山口，迎风的红旗"></video></a>
+          <span aria-hidden="true" class="tape"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet work" id="work">
+      <div class="inner">
+        <div class="intro">
+          <p class="folio">02 <span></span> On my desk</p>
+          <h2>项目工作台</h2>
+          <div class="choices" role="tablist" aria-label="精选项目">
+            <button id="tab-map" type="button" role="tab" aria-selected="true" aria-controls="map">社交星图</button>
+            <button id="tab-grid" type="button" role="tab" aria-selected="false" aria-controls="grid">九宫格</button>
+            <button id="tab-game" type="button" role="tab" aria-selected="false" aria-controls="game">游戏搭子</button>
+          </div>
+          <article role="tabpanel" id="map" aria-labelledby="tab-map">
+            <h3>Social Graph Universe</h3>
+            <p>把人与人之间的联系画成一片星空。拖动一颗星，看看周围的朋友会怎样跟着它移动。</p>
+            <a class="more" href="https://github.com/qilinbro/A2A-Social-graphy-universe" target="_blank" rel="noopener">查看源码 ↗</a>
+          </article>
+          <article role="tabpanel" id="grid" aria-labelledby="tab-grid" hidden>
+            <h3>Image Grid Generator</h3>
+            <p>九张照片拼成一页旅行小记。用 Python 调整裁剪、留白和比例，再导出成图片或 PDF。</p>
+            <a class="more" href="https://github.com/qilinbro/image-grid-generator" target="_blank" rel="noopener">查看源码 ↗</a>
+          </article>
+          <article role="tabpanel" id="game" aria-labelledby="tab-game" hidden>
+            <h3>游戏搭子</h3>
+            <p>把找人一起玩游戏的过程做成一个小大厅。选游戏、开房间，再让 AI 助手帮大家接上话。</p>
+            <a class="more" href="https://github.com/qilinbro/game-friends" target="_blank" rel="noopener">查看源码 ↗</a>
+          </article>
+          <a class="more all" href="projects.html">全部项目 <svg><use href="#arrow"/></svg></a>
+        </div>
+        <div class="demo" data-project="map">
+          <canvas id="stars" aria-label="社交星图演示，可拖动星点"></canvas>
+          <div class="mosaic" aria-hidden="true" hidden></div>
+          <div class="pixel" hidden aria-hidden="true">
+            <svg viewBox="0 0 106 54" fill="currentColor">
+              <path fill="#fffdeb" d="M18 6h18v4h6v8h22v-8h6V6h18v4h6v6h4v9h4v18h-4v5H86v-4h-6v-5h-5v-6H31v6h-5v5h-6v4H8v-5H4V25h4v-9h4v-6h6z"/>
+              <path d="M20 16h6v6h6v6h-6v6h-6v-6h-6v-6h6zm53 9h6v6h-6zm10-8h6v6h-6zM44 24h5v3h-5zm13 0h5v3h-5z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="notes" class="sheet notes">
+      <div class="inner">
+        <div class="intro">
+          <p class="folio">03 <span></span> Field notes</p>
+          <h2>技术手账</h2>
+          <a class="entry" href="posts/mechanical-to-fullstack.html">从机械工程到全栈开发 <svg><use href="#arrow"/></svg></a>
+          <a class="entry" href="posts/tof-acquisition.html">让 TOF 相机的数据动起来 <svg><use href="#arrow"/></svg></a>
+          <a class="entry" href="posts/astar-pathfinding.html">看 A* 怎样找到一条路 <svg><use href="#arrow"/></svg></a>
+          <a class="more" href="blog.html">全部文章 <svg><use href="#arrow"/></svg></a>
+        </div>
+        <img class="diary" src="images/desk.webp" width="1448" height="1086" alt="相机、湖景速写与一副橙色耳机" loading="lazy">
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="inner">
+      <div class="intro">
+        <p class="folio">04 <span></span> About me</p>
+        <h2>你好，我是谢麒麟。</h2>
+        <p>一名学机械、写代码的学生。<br>写程序时喜欢戴着耳机，出门喜欢带着相机。<br>如果你也在做有趣的东西，欢迎给我写信。</p>
+        <a class="more" href="mailto:qilinxie05@gmail.com">qilinxie05@gmail.com <svg><use href="#arrow"/></svg></a>
+      </div>
+      <div class="links">
+        <div><a href="dashboard.html">编程统计</a><a href="gallery/index.html">创意画廊</a><a href="neighborhood/index.html">友邻</a></div>
+        <div class="social"><a href="https://github.com/qilinbro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/kirenxie/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.douyin.com/user/MS4wLjABAAAAljkXghE_MVrQ_LuS8sIMHVW2Ysq53ijNNZAPqfyvF5WY56izdfcCfR3o91V9P5G6?from_tab_name=main" target="_blank" rel="noopener noreferrer">抖音</a>
+          <a href="https://www.youtube.com/@kirenbro" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <button type="button" data-copy="kirinbro">WeChat: kirinbro</button>
+          <button type="button" data-copy="42271875144">RedNote: 42271875144</button>
+          <button type="button" data-copy="3221565903">QQ: 3221565903</button></div>
+      </div>
+    </div>
+    <div class="bottom"><small>© 2026 Kirin</small><span role="status"></span><a href="#home">回到顶部 ↑</a></div>
+  </footer>
 </body>
 </html>

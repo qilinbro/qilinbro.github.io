@@ -1,0 +1,10 @@
+{
+  "name": "kirin-summer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild tools/summer-scene.js --bundle --minify --format=iife --target=es2020 --outfile=js/scene.min.js"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
