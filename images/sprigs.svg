@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 392" fill="none">
+  <defs>
+    <linearGradient id="leaf" x2=".64" y2=".84">
+      <stop stop-color="#34734b"/><stop offset=".47" stop-color="#75a340"/><stop offset=".52" stop-color="#b4c950"/><stop offset="1" stop-color="#8aab42"/>
+    </linearGradient>
+    <g id="blade">
+      <path fill="url(#leaf)" d="M0 0C4-20 33-45 107-17 65-4 60 29 0 0Z"/>
+      <path fill="#fbf7b3" d="M0 0Q42-12 100-16 41-13 0 1Z"/>
+      <path d="m17-3 12-12m10 7 14-11m4 9 8-7m-42 14 22 10m0-14 15 5" stroke="#d5d76b" opacity=".66"/>
+    </g>
+    <g id="twig">
+      <path d="M4 0Q122-11 211 29" stroke="#52783e" stroke-width="6"/>
+      <use xlink:href="#blade" transform="translate(8 -1) rotate(-54) scale(1.15)"/>
+      <use xlink:href="#blade" transform="translate(39 -1) rotate(70) scale(.91)"/>
+      <use xlink:href="#blade" transform="translate(68 0) rotate(-18) scale(.86)"/>
+      <use xlink:href="#blade" transform="translate(101 6) rotate(57) scale(1.24)"/>
+      <use xlink:href="#blade" transform="translate(154 11) rotate(-8)"/>
+      <use xlink:href="#blade" transform="translate(182 20) rotate(55) scale(.81)"/>
+      <use xlink:href="#blade" transform="translate(205 24) rotate(13) scale(.83)"/>
+    </g>
+  </defs>
+  <path d="M466-12q-90 55-216 69" stroke="#554738" stroke-width="7"/>
+  <use xlink:href="#twig" transform="translate(449 -26) rotate(116) scale(.83)"/>
+  <use xlink:href="#twig" transform="translate(302 48) rotate(176) scale(.78)"/>
+  <use xlink:href="#twig" transform="translate(438 -11) rotate(161)"/>
+  <use xlink:href="#twig" transform="translate(383 24) rotate(124) scale(.83)"/>
+  <use xlink:href="#twig" transform="translate(464 77) rotate(94) scale(.92)"/>
+</svg>

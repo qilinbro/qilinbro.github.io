@@ -1,0 +1,86 @@
+/* Keep the moving topographic lines behind the prints. The tints along the top and
+   bottom protect the chapter title, the month picker and the page controls. */
+.spread-reel {
+  --scene: url("../images/day.webp");
+  --tint: 244 242 227;
+  --accent: #245160;
+  --focus: center;
+  --wash: .55;
+  isolation: isolate;
+  color: #102e39;
+  background: transparent;
+}
+.spread-reel::before, .spread-reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.spread-reel::before {
+  inset-block: -3% -18%;
+  background: var(--scene) var(--focus) / cover no-repeat;
+  opacity: .9;
+}
+.spread-reel::after {
+  background: linear-gradient(
+    rgb(var(--tint) / .28),
+    rgb(var(--tint) / .84) 23%,
+    rgb(var(--tint) / var(--wash)) 48%,
+    rgb(var(--tint) / .36) 74%,
+    rgb(var(--tint) / .88) 89%,
+    rgb(var(--tint) / .52)
+  );
+}
+.spread-reel--water {
+  --scene: url("./media/IMG_20260929_122242.webp");
+  --tint: 216 247 243;
+  --focus: center 79%;
+}
+.spread-reel--trail {
+  --scene: url("./media/cover-meadow.webp");
+  --tint: 239 246 222;
+  --focus: 65% 87%;
+  --accent: #294c2e;
+  color: #143e31;
+}
+.spread-reel--trail::before { inset-block-end: -4% }
+.spread-reel--highlands {
+  --scene: url("./media/IMG_20261002_155232.webp");
+  --focus: 58% top;
+  --tint: 12 28 44;
+  --accent: #ffdcab;
+  color: #fff9ec;
+}
+.spread-reel--daily {
+  --scene: url("../images/dusk.webp");
+  --focus: left 60%;
+  --tint: 255 228 193;
+  --accent: #763822;
+  color: #552617;
+}
+@media (max-width: 710px) {
+  .spread-reel { --wash: .83 }
+  .spread-reel--daily { --scene: url("../images/dusk-tall.webp") }
+  .spread-reel::after {
+    background-image:
+      linear-gradient(
+        rgb(var(--tint) / .22), rgb(var(--tint) / .47) 38%,
+        rgb(var(--tint) / var(--wash)) 61%, rgb(var(--tint) / .86) 75%,
+        rgb(var(--tint) / .75)
+      );
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .spread-reel { view-timeline: --chapter block }
+    .album:not([data-paper-paused]) .spread-reel::before {
+      animation: travel linear both;
+      animation-timeline: --chapter;
+    }
+    @keyframes travel {
+      from { transform: translateY(-2%) }
+      to { transform: translateY(2%) }
+    }
+  }
+}

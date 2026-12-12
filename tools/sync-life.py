@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / "kirin-live/dist"
 LIFE = ROOT / "life"
+SITE_STYLE = "chapters.css"
 
 
 def public_files():
@@ -39,6 +40,9 @@ def content(name):
     text = src.read_text(encoding="utf-8")
     edits = {
         "index.html": [
+            ('<link rel="stylesheet" href="./viewer.css">',
+             '<link rel="stylesheet" href="./viewer.css">\n'
+             f'  <link rel="stylesheet" href="./{SITE_STYLE}">'),
             ('<a href="#top" aria-current="page">首页</a>', '<a href="../index.html">主页</a>'),
             ('aria-label="Kirin 首页"', 'aria-label="回到影像志封面" aria-current="location"'),
         ],
@@ -49,13 +53,15 @@ def content(name):
     }
     for old, new in edits[name]:
         if text.count(old) != 1:
-            raise SystemExit(f"请核对 {name} 的导航，原结构已改变。")
+            raise SystemExit(f"请核对 {name} 的资源引用和导航，原结构已改变。")
         text = text.replace(old, new)
     return text.encode()
 
 
 def main():
     files = public_files()
+    if SITE_STYLE in files or not (LIFE / SITE_STYLE).is_file():
+        raise SystemExit(f"请检查网站专用的 life/{SITE_STYLE} 文件是否存在或与本地样式重名。")
     pending = {}
     for name in sorted(files, key=lambda n: (n == "index.html", n)):
         data, dest = content(name), LIFE / name
@@ -70,8 +76,9 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     print(f"已核对 {len(files)} 个公开文件，更新 {len(pending)} 个。")
+    expected = files | {SITE_STYLE}
     for path in LIFE.rglob("*"):
-        if path.is_file() and path.relative_to(LIFE).as_posix() not in files:
+        if path.is_file() and path.relative_to(LIFE).as_posix() not in expected:
             print(f"已保留清单外的文件，请在发布前核对 {path.relative_to(ROOT)}")
 
 

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 350" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="cloud" x2="0" y2="1">
+      <stop stop-color="#f8d3ac"/><stop offset=".3" stop-color="#e59ab3"/><stop offset="1" stop-color="#746da8"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#686299"/><stop offset="1" stop-color="#2d467a"/>
+    </linearGradient>
+    <linearGradient id="forest" x2="0" y2="1">
+      <stop stop-color="#16405d"/><stop offset="1" stop-color="#071d39"/>
+    </linearGradient>
+    <linearGradient id="dome">
+      <stop stop-color="#f9d5b0"/><stop offset=".09" stop-color="#dc9f9d"/><stop offset=".56" stop-color="#8579a4"/><stop offset=".67" stop-color="#434777"/><stop offset="1" stop-color="#263f66"/>
+    </linearGradient>
+    <linearGradient id="wall">
+      <stop stop-color="#d58b75"/><stop offset=".28" stop-color="#916c79"/><stop offset="1" stop-color="#1a3253"/>
+    </linearGradient>
+    <radialGradient id="lamp">
+      <stop stop-color="#ffe587" stop-opacity=".8"/><stop offset="1" stop-color="#f99756" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pine" fill="currentColor">
+      <path d="M-2 1l1-19-22 5 10-7-8 1 5-6-4 1 12-11-8 2 8-8-4-1 5-3-5-2 9-10-6 2 7-10-3 1 5-16 6 17-3-2 6 11-5-2 7 11-6-2 10 11-7-2 11 13-8-3 5 7 9 9-23-6L2 1Z"/>
+    </g>
+    <g id="wood">
+      <use xlink:href="#pine" transform="translate(0 0) scale(.7 .67)"/>
+      <use xlink:href="#pine" transform="translate(20 9) scale(1.3 1)"/>
+      <use xlink:href="#pine" transform="translate(37 1) scale(.5 .78)"/>
+      <use xlink:href="#pine" transform="translate(52 3) scale(1 1.24)"/>
+      <use xlink:href="#pine" transform="translate(69 6) scale(.7 .96)"/>
+      <use xlink:href="#pine" transform="translate(86 0) scale(1.1 .57)"/>
+      <use xlink:href="#pine" transform="translate(105 5) scale(.8 .85)"/>
+    </g>
+    <g id="windows">
+      <path fill="#361e35" d="M0 0h27v14H0Z"/>
+      <path fill="#ffbe67" d="M1 1h5v11H1zm7 0h5v11H8zm6 0h5v11h-5zm7 0h5v11h-5z"/>
+    </g>
+    <g id="house">
+      <path fill="#272d53" d="M0 0v-8l5-5 5 5v8Z"/>
+      <path fill="#ffcc8a" d="M2-7h2v3H2zm4 0h2v3H6z"/>
+    </g>
+    <g id="lights" fill="#ffc98f">
+      <use xlink:href="#house"/><use xlink:href="#house" x="15" y="-3"/>
+      <use xlink:href="#house" x="31" y="3"/><use xlink:href="#house" x="87" y="-1"/>
+      <path d="M-12-8h2v2h-2zm84 0h4v2h-4zm-13 3h2v2h-2zm-9-3h3v2h-3zm-5-5h2v2h-2zm54-1h3v3h-3zm9 6h3v2h-3z"/>
+    </g>
+  </defs>
+  <!-- Cloud banks catching the last light above the ridge. -->
+  <g fill="url(#cloud)" opacity=".74">
+    <path d="M0 40q30-15 48 16 22-22 30 3c72-5 42 26 78 27q25-3 34 14c74 4 46 5 171 20H0Z"/>
+    <path d="M0 115q32-25 66-2 30-14 52 4 92-15 134 22l120 12H0Z"/>
+    <path d="M1600 64q-48-18-70 24-47-8-58 19l-29-3q-16 0-24 9l-136 23 317-9Z"/>
+    <path d="M137 157c135-15 129-7 198-24q56-38 119 4 26-15 45 6l157 8Zm599-24 57-3q15-9 59-1l76 2Z"/>
+  </g>
+  <path fill="url(#ridge)" d="m0 131 15 4 33-14 25 13 16 3 27 19 42-5 94 35 30-9 33 4 78-27 54 33 44 2 58 19 18-3 49-22 54-9 19-12 36 5 64-26 20 3 57 37 33 5 30-14 23 9 55-2 40 16 58-35 72-7 28-15 25 7 94 31 65-34 16-1 40-15 30 4 31-10 49-25 42 5 38-20 46 8v256H0Z"/>
+  <path fill="#283862" d="m0 168 46-27 49 12 89 37 29 1 69 36 68 7 42 21 146 12 60-30 53-22 49 5 56-26 61 6 108 24 114 0 32-12 184 41 50-58 42 4 15-12 68-5 49-26 39 7 26-12 55-2 99-70v271H0Z"/>
+  <path fill="#1c2f53" d="M0 190 102 170l198 71 168-12 88 14 78 32 147-17 78-22 110 23 14 18 145-4 54-19 54 2 93-27 109 5 79-47 83-2v165H0Z"/>
+  <g opacity=".83">
+    <use xlink:href="#lights" transform="translate(469 253) scale(.85)"/>
+    <use xlink:href="#lights" transform="translate(850 269) scale(.7)"/>
+    <use xlink:href="#lights" transform="translate(947 287) scale(.8)"/>
+    <use xlink:href="#lights" transform="translate(1306 254) scale(-.63 .68)"/>
+  </g>
+  <g color="#1a304f">
+    <use xlink:href="#wood" transform="translate(0 207) scale(.83)"/>
+    <use xlink:href="#wood" transform="translate(84 226) scale(.55)"/>
+    <use xlink:href="#wood" transform="translate(630 294) scale(.67 .52)"/>
+    <use xlink:href="#wood" transform="translate(707 285) scale(.68 .47)"/>
+    <use xlink:href="#wood" transform="translate(1370 265) scale(.64)"/>
+    <use xlink:href="#wood" transform="translate(1438 246) scale(.82)"/>
+    <use xlink:href="#wood" transform="translate(1517 201) scale(1.22)"/>
+  </g>
+  <!-- Small dome and an open slit for the telescope. -->
+  <g transform="translate(216 93)">
+    <path fill="url(#wall)" d="M1 59h126v79H1Z"/>
+    <path fill="url(#dome)" d="M2 59C5-17 121-21 126 59Z"/>
+    <path fill="#0e2040" d="M50 57C49 26 68 8 83 1l17 10Q77 26 79 58Z"/>
+    <path stroke="#e7b09f" stroke-width="2" d="M3 55Q6 5 63 0m-14 55q0-38 34-54"/>
+    <path stroke="#483e5c" stroke-width="2" d="M20 56Q20 18 52 2m60 53q-2-29-10-36"/>
+    <g transform="translate(60 48) rotate(-42)">
+      <path fill="#223958" d="M0-8h79V8H0Z"/>
+      <path fill="#836f8b" d="M15-12h57v20H15Z"/>
+      <path fill="#edbd9e" d="M15-12h57v3H15Z"/>
+      <path fill="#112742" d="M12-13h8v24h-8zm57-1h15v28H69Z"/>
+      <path fill="#c79897" d="M81-14h3v24h-3Z"/>
+    </g>
+    <path fill="#172344" d="M-5 55h138v7H-5zM0 68h126v4H0Zm-4 30h134v7H-4Z"/>
+    <use xlink:href="#windows" x="7" y="77"/><use xlink:href="#windows" x="41" y="77"/><use xlink:href="#windows" x="75" y="77"/>
+    <ellipse fill="url(#lamp)" cx="43" cy="85" rx="69" ry="26" opacity=".65"/>
+    <path fill="#1d2a46" d="M109 131v-30l22-17h98l23 19v35Z"/>
+    <path fill="#494865" d="m101 104 27-23h107l24 23Z"/>
+    <path stroke="#f4bd94" stroke-width="2" d="m101 104 27-23h106"/>
+    <use xlink:href="#windows" x="146" y="109"/><use xlink:href="#windows" x="182" y="109"/>
+    <path stroke="#172344" stroke-width="3" d="M214 81V3m-15 18h28m-23 10h20"/>
+    <circle cx="214" cy="3" r="13" fill="url(#lamp)"/><circle cx="214" cy="3" r="2.5" fill="#ffad77"/>
+  </g>
+  <path fill="url(#forest)" d="M0 238q140-25 214-19l19-2 49-2 144 3 54 6 84 39 107 8q167 23 263 36l128-19 40 7 82-25 59-5 130-24 41 4q152-44 186-26v131H0Z"/>
+  <g color="#0f2941">
+    <use xlink:href="#wood" transform="translate(44 246) scale(.85)"/>
+    <use xlink:href="#wood" transform="translate(142 231) scale(.6 .47)"/>
+    <use xlink:href="#wood" transform="translate(517 283) scale(.53 .63)"/>
+    <use xlink:href="#wood" transform="translate(599 318) scale(.92 .77)"/>
+    <use xlink:href="#wood" transform="translate(1350 289) scale(1)"/>
+    <use xlink:href="#wood" transform="translate(1443 304) scale(1.25 1.48)"/>
+  </g>
+  <g color="#081a32">
+    <path fill="currentColor" d="M0 206q142 93 312 75c167-17 245-12 347 24l166 43 248-24 266-57q123-28 261-16v99H0Z"/>
+    <use xlink:href="#wood" transform="translate(0 270) scale(1.42 1.93)"/>
+    <use xlink:href="#wood" transform="translate(138 286) scale(.92 .58)"/>
+    <use xlink:href="#wood" transform="translate(392 285) scale(.53 .43)"/>
+    <use xlink:href="#wood" transform="translate(440 290) scale(.82 .61)"/>
+    <use xlink:href="#wood" transform="translate(1234 310) scale(.82 .61)"/>
+    <use xlink:href="#wood" transform="translate(1489 304) scale(1.68 2.16)"/>
+  </g>
+</svg>

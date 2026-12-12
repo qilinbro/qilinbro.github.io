@@ -77,43 +77,6 @@
   document.addEventListener("visibilitychange",playback);
   calm.addEventListener("change",playback);
 
-  const tabs=$$("[role=tab]");
-  const demo=$(".demo"), stars=$("#stars");
-  const pictures=["0928_170737","1002_155232","1001_154730","0929_200404","1002_133709","0928_180339","1129_181511","0929_122242","1017_173218"];
-  function choose(tab){
-    for(const item of tabs){
-      const selected=item===tab;
-      item.tabIndex=selected?0:-1;
-      item.setAttribute("aria-selected",selected);
-      document.getElementById(item.getAttribute("aria-controls")).hidden=!selected;
-    }
-    const project=demo.dataset.project=tab.getAttribute("aria-controls");
-    stars.hidden=project!=="map";
-    $(".mosaic").hidden=project!=="grid";
-    $(".pixel").hidden=project!=="game";
-    if(project==="grid"&&!$(".mosaic img")){
-      for(const filename of pictures){
-        const frame=new Image();
-        frame.src="life/media/IMG_2026"+filename+".webp";
-        frame.alt="";
-        $(".mosaic").appendChild(frame);
-      }
-    }
-    if(!calm.matches&&window.gsap){
-      gsap.fromTo("#"+project+ ", .demo > :not([hidden])",
-        {opacity:0,y:9},{opacity:1,y:0,duration:.46,overwrite:true,clearProps:"opacity,transform"});
-    }
-  }
-  tabs.forEach((tab,i)=>{
-    tab.addEventListener("click",()=>choose(tab));
-    tab.addEventListener("keydown",e=>{
-      const index={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
-      if(index===undefined)return;
-      e.preventDefault();tabs[index].focus();choose(tabs[index]);
-    });
-    tab.tabIndex=i===0?0:-1;
-  });
-
   const status=$(".bottom [role=status]");
   let timer;
   for(const button of $$("[data-copy]")){
@@ -149,7 +112,7 @@
         .to(".heading",{opacity:0,yPercent:-24,duration:.33,ease:"power1.in"},0);
       for (const sheet of $$(".sheet,footer")){
         const trigger={trigger:sheet,start:"top 89%",once:true};
-        gsap.from(sheet.querySelectorAll(".intro > :not(article)"),{
+        gsap.from(sheet.querySelectorAll(".intro > *"),{
           scrollTrigger:trigger,opacity:0,y:27,duration:.84,ease:"power3.out",stagger:.07,clearProps:"opacity,transform"
         });
       }
@@ -161,6 +124,7 @@
   }
 
   // A small interactive sketch of a social graph, with three spring-linked clusters.
+  const stars=$("#stars");
   const ctx=stars.getContext("2d"), nodes=[], edges=[];
   for(let i=0;i<30;i++){
     const j=i%10, start=i-j;

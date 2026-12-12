@@ -12,11 +12,12 @@
   <link rel="icon" href="life/ridge.svg">
   <link rel="preload" as="image" href="images/day-tall.webp" media="(max-aspect-ratio: 1/1)">
   <link rel="preload" as="image" href="images/day.webp" media="(aspect-ratio > 1/1)">
-  <link rel="stylesheet" href="summer.css">
+  <link rel="stylesheet" href="summer.css?v=chapters">
+  <link rel="stylesheet" href="chapters.css">
   <script defer src="life/vendor/gsap.min.js"></script>
   <script defer src="life/vendor/ScrollTrigger.min.js"></script>
   <script defer src="life/soundscape.js"></script>
-  <script defer src="js/summer.js"></script>
+  <script defer src="js/summer.js?v=chapters"></script>
   <script defer src="js/scene.min.js"></script>
 </head>
 <body>
@@ -125,40 +126,14 @@
 
     <section class="sheet work" id="work">
       <div class="inner">
-        <div class="intro">
+        <a class="intro" href="https://github.com/qilinbro" target="_blank" rel="noopener" aria-label="项目工作台，前往我的 GitHub 主页 @qilinbro（新标签页打开）">
           <p class="folio">02 <span></span> On my desk</p>
           <h2>项目工作台</h2>
-          <div class="choices" role="tablist" aria-label="精选项目">
-            <button id="tab-map" type="button" role="tab" aria-selected="true" aria-controls="map">社交星图</button>
-            <button id="tab-grid" type="button" role="tab" aria-selected="false" aria-controls="grid">九宫格</button>
-            <button id="tab-game" type="button" role="tab" aria-selected="false" aria-controls="game">游戏搭子</button>
-          </div>
-          <article role="tabpanel" id="map" aria-labelledby="tab-map">
-            <h3>Social Graph Universe</h3>
-            <p>把人与人之间的联系画成一片星空。拖动一颗星，看看周围的朋友会怎样跟着它移动。</p>
-            <a class="more" href="https://github.com/qilinbro/A2A-Social-graphy-universe" target="_blank" rel="noopener">查看源码 ↗</a>
-          </article>
-          <article role="tabpanel" id="grid" aria-labelledby="tab-grid" hidden>
-            <h3>Image Grid Generator</h3>
-            <p>九张照片拼成一页旅行小记。用 Python 调整裁剪、留白和比例，再导出成图片或 PDF。</p>
-            <a class="more" href="https://github.com/qilinbro/image-grid-generator" target="_blank" rel="noopener">查看源码 ↗</a>
-          </article>
-          <article role="tabpanel" id="game" aria-labelledby="tab-game" hidden>
-            <h3>游戏搭子</h3>
-            <p>把找人一起玩游戏的过程做成一个小大厅。选游戏、开房间，再让 AI 助手帮大家接上话。</p>
-            <a class="more" href="https://github.com/qilinbro/game-friends" target="_blank" rel="noopener">查看源码 ↗</a>
-          </article>
-          <a class="more all" href="projects.html">全部项目 <svg><use href="#arrow"/></svg></a>
-        </div>
-        <div class="demo" data-project="map">
-          <canvas id="stars" aria-label="社交星图演示，可拖动星点"></canvas>
-          <div class="mosaic" aria-hidden="true" hidden></div>
-          <div class="pixel" hidden aria-hidden="true">
-            <svg viewBox="0 0 106 54" fill="currentColor">
-              <path fill="#fffdeb" d="M18 6h18v4h6v8h22v-8h6V6h18v4h6v6h4v9h4v18h-4v5H86v-4h-6v-5h-5v-6H31v6h-5v5h-6v4H8v-5H4V25h4v-9h4v-6h6z"/>
-              <path d="M20 16h6v6h6v6h-6v6h-6v-6h-6v-6h6zm53 9h6v6h-6zm10-8h6v6h-6zM44 24h5v3h-5zm13 0h5v3h-5z"/>
-            </svg>
-          </div>
+          <p>从机械设计到写代码，<br>我把做过的实验和小工具<br>整理在 GitHub 上。</p>
+          <span class="more"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub · @qilinbro <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="demo">
+          <canvas id="stars" aria-label="可拖动的星图"></canvas>
         </div>
       </div>
     </section>

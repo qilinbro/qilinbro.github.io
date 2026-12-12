@@ -98,22 +98,14 @@ h2{font:400 clamp(46px,5.25vw,85px)/1.2 Brush,serif;letter-spacing:.02em;margin:
 .work{background:#deeadf}
 .work .inner{grid-template-columns:1.1fr 1fr;gap:9%}
 .work .intro{grid-column:2;grid-row:1}
-.choices{display:flex;gap:1.6em;border-bottom:1px solid #34583335}
-.choices button{font:inherit;line-height:44px;opacity:.68;white-space:nowrap}
-.choices [aria-selected=true]{opacity:1;box-shadow:0 2px #295545}
-.work h3{font:400 clamp(26px,2.6vw,40px)/1.1 Book,Brush,serif;margin:1em 0 .44em}
-.work article p{min-height:6.2em}
-.work .more{margin-top:14px}
-.work .all{position:absolute;right:8%;bottom:7%}
-.demo{aspect-ratio:1.14;position:relative;isolation:isolate;overflow:hidden;border-radius:42% 46% 43% 38% / 40% 45% 35% 47%;background:#0b233b url(images/night.webp) left top/225% auto;box-shadow:inset 0 0 62px #0d32654f}
-.demo canvas,.mosaic,.pixel{width:100%;height:100%;position:absolute;inset:0}
+.work .more{gap:.65em}
+.work .more .icon{width:21px;height:21px}
+.work .more span{transition:translate .3s}
+.work .intro:is(:hover,:focus-visible) .more span{translate:3px -3px}
+.demo{aspect-ratio:1.14;position:relative}
+.demo canvas{width:100%;height:100%;position:absolute;inset:0}
 .demo canvas{touch-action:pan-y;cursor:grab}
 .demo canvas:active{cursor:grabbing}
-.demo[data-project=grid]{background:#fff;border-radius:5px;rotate:-2deg;box-shadow:2px 14px 28px #284b4026}
-.mosaic{display:grid;gap:1%;padding:2%;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
-.mosaic img{width:100%;height:100%;object-fit:cover}
-.pixel{display:grid;place-items:center;color:#183253;background:linear-gradient(#21467744,#193c8190),url(images/dusk.webp) center/cover}
-.pixel svg{width:52%;filter:drop-shadow(0 6px 0 #29426f);animation:down 2s infinite}
 .notes .inner{grid-template-columns:1fr 1fr}
 .entry{display:flex;justify-content:space-between;font-size:clamp(15px,1.33vw,20px);border-bottom:1px solid #c7d3c5;padding-block:1.3em}
 .diary{width:106%;height:auto;filter:drop-shadow(0 15px 15px #42341b24)}
@@ -126,7 +118,7 @@ footer h2{font-size:clamp(36px,4.15vw,66px)}
 .links .social{border-top:1px solid #fff5;margin-top:26px;padding-block:26px 8px;font-size:14px;line-height:1.5;gap:14px 22px}
 .bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #fff4;padding-block:32px;font-size:14px}
 @media(hover:hover){
-  .choices button:hover,.links :is(a,button):hover,.bottom a:hover{opacity:.75}
+  .links :is(a,button):hover,.bottom a:hover{opacity:.75}
   .utilities>*:hover{scale:1.09}
   .glass button:hover,.cinema:hover{background-color:#ffffff26}
   .print:hover,.print:focus-visible{z-index:2;rotate:0deg;scale:1.085}
@@ -137,8 +129,6 @@ footer h2{font-size:clamp(36px,4.15vw,66px)}
   .mast nav{gap:24px}.utilities{gap:2px}
   .inner,.bottom{width:88%}
   .work .inner{grid-template-columns:1fr 1fr;gap:6%}
-  .work .all{right:6%}
-  .choices{gap:1em;font-size:14px}
 }
 @media (max-aspect-ratio: 1/1){
   .sky img{object-position:62% 80%}
@@ -159,9 +149,7 @@ footer h2{font-size:clamp(36px,4.15vw,66px)}
   .folio{font-size:21px}
   .prints,.diary{width:96%;margin-inline:auto}
   .more{margin-top:26px}
-  .work .all{bottom:26px;right:7.5%}
   .work .inner{gap:28px;padding-bottom:102px}
-  .work article p{min-height:0}
   .demo{width:100%;max-width:460px;margin:auto}
   footer .inner{padding-bottom:52px}
   footer h2{font-size:clamp(30px,8.6vw,52px)}

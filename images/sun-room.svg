@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wood" x2=".7" y2="1">
+      <stop stop-color="#cc9158"/><stop offset=".25" stop-color="#ecc490"/><stop offset=".54" stop-color="#f9ddab"/><stop offset=".93" stop-color="#cb9360"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".32" y2="1">
+      <stop stop-color="#fffcdf" stop-opacity=".36"/>
+      <stop offset=".24" stop-color="#fff3cb" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#ffedb1" stop-opacity=".28"/>
+    </linearGradient>
+    <pattern id="plank" width="1480" height="258" patternUnits="userSpaceOnUse">
+      <path d="M0 2H1480m0 128H0" stroke="#935c3d" stroke-width="3" opacity=".45"/>
+      <path d="M0 5H1480m0 128H0" stroke="#fff8d6" stroke-width="3" opacity=".65"/>
+      <g fill="none" stroke="#aa6747" stroke-width="2" opacity=".24">
+        <path d="M0 30q260 4 484-6c256-12 446 9 510 18 99 15 284-13 486-12M0 21c196 5 445-8 515-7m192 0c429 10 441 23 567 6M0 53q351 7 601-4t357 11q98 13 189 4t333-11"/>
+        <path d="M48 44c64 5 470-5 617-12 108-5 242 6 303 13m208 3 94-2m22 1 158-4M185 66q517-14 565-7C544 63 457 75 185 66ZM0 80q237 9 650-6c228-14 343 13 494 10q52-10 336-4"/>
+        <path d="M0 109q116-2 312-10c66-5 370-5 541 3 144 7 447 3 627 7M0 117l270-2m176-9q117-6 433 8m272 1 256 7M0 147q179-7 442 2c250 11 343 9 576-3 118-4 355-4 462 1M0 155q160-3 308 7t334 4q110-4 246-4"/>
+        <path d="M35 185c226 9 381-1 442-2 141-8 292 17 513-2 178-15 314-11 366-10m-355-9 242-6M0 203q167-3 242 6t244-5c150-12 254 3 368 4 85 1 375-16 626-5M0 214q245 16 369 8t260-5c153 14 317 6 425 2t426-5M0 241q187-1 358-8m234 8c103-4 160-11 266-4 216 13 298-4 434 3"/>
+        <path d="M918 88c48 3 93-5 126 1s63 5 92 5q-57 7-110 2Z"/>
+      </g>
+    </pattern>
+    <g id="sprig" fill="currentColor">
+      <path d="M0 0Q95 0 290 40" stroke="currentColor" stroke-width="5" fill="none"/>
+      <path d="M23 1Q44-53 109-58 75-4 23 1ZM49 6Q106 16 115 77 70 57 49 6ZM89 11Q153-45 195-21 142 7 89 11ZM128 17Q176 19 209 99 160 83 128 17ZM169 26Q193-10 254-13 219 25 169 26ZM207 31Q255 42 294 103 246 89 207 31ZM248 33Q290-9 344 9 298 40 248 33ZM285 38Q351 17 393 67 319 64 285 38Z"/>
+    </g>
+  </defs>
+  <path fill="url(#wood)" d="M0 0h1600v880H0Z"/>
+  <path fill="url(#plank)" transform="rotate(8 800 440)" d="M-260-260h2190v1400H-260Z"/>
+  <g fill="url(#light)">
+    <path d="M385 0h464L454 880H0Z M922 0h493l-370 880H548Z M1501 0h100v880h-479Z"/>
+  </g>
+  <g color="#422f35" opacity=".19">
+    <use xlink:href="#sprig" transform="translate(1300 -30) rotate(53) scale(1.3)"/>
+    <use xlink:href="#sprig" transform="translate(1510 104) rotate(140) scale(.84)"/>
+    <use xlink:href="#sprig" transform="translate(1500 130) rotate(71) scale(1.3)"/>
+    <use xlink:href="#sprig" transform="translate(590 -24) rotate(8) scale(.92)"/>
+    <use xlink:href="#sprig" transform="translate(-90 623) rotate(21) scale(1.5)"/>
+    <use xlink:href="#sprig" transform="translate(50 920) rotate(-34) scale(1.3)"/>
+    <use xlink:href="#sprig" transform="translate(1390 900) rotate(-153) scale(1.1)"/>
+  </g>
+</svg>
